@@ -146,3 +146,26 @@ carrier redirect execution, telephone playback, or voicemail capture.
 
 Recovery after an already-connected AI session fails remains unimplemented.
 Keep VOICE_VAPI_ENABLED and VOICE_VOICEMAIL_ENABLED unset on the trial.
+
+## Real Supabase reservation verification — December 2, 2026
+
+Verification timestamp: 2026-12-02T09:31:08.926Z.
+
+The existing receipt helper was exercised against the real Supabase
+project using eight concurrent invocations and one random synthetic
+CallSid.
+
+Observed:
+
+- One invocation owned the reservation.
+- Exactly one simulated provider operation ran and intentionally failed.
+- Seven duplicate invocations replayed the saved fallback.
+- Exactly one receipt existed and contained the expected fallback.
+- Synthetic receipt cleanup completed successfully.
+
+No Vapi request was made. No caller phone numbers or transcripts were used.
+The response-update migration remained unapplied.
+
+This verifies real database reservation and fallback replay.
+It does not verify successful receipt completion, live provider creation,
+duplicate assistant-stream prevention, or telephone recovery.
