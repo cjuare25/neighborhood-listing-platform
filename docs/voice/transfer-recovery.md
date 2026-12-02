@@ -51,3 +51,35 @@ Its API example uses To, From, and Body=sms_appointment_reminders.
 This appointment template does not provide the required
 agent-unavailable follow-up. Custom SMS recovery remains unimplemented
 and delivery remains unverified. No credentials are recorded here.
+
+## Telephone recovery verification — December 2, 2026
+
+At approximately 00:22 Pacific Time, an inbound telephone call used
+Neighborhood Leasing Assistant v7 and transfer_call_tool v4.
+The displayed call duration was 38 seconds.
+
+Observed evidence:
+
+- Caller requested a leasing agent.
+- The transfer tool was invoked at approximately 00:22:38.
+- The tester reported that the destination phone rang.
+- Nia returned with the configured connection-failure fallback
+  at approximately 00:22:50.
+- Caller then asked for demonstration office hours.
+- Nia correctly answered Monday through Friday,
+  9:00 AM to 5:00 PM Pacific Time.
+- The assistant sequence showed the main assistant, transfer assistant,
+  and main assistant again.
+- The displayed ended reason was
+  "Customer ended call after warm transfer attempt".
+
+This establishes attempted telephone transfer, reported destination
+ringing, spoken fallback, and continued assistance.
+
+The supplied evidence does not distinguish carrier no-answer,
+voicemail, or transfer-assistant cancellation.
+Busy status, SMS follow-up, and Next.js/Twilio webhook integration
+remain unverified.
+
+An earlier browser-call attempt ended with Transfer Failed.
+It is not evidence of an unanswered telephone destination.
