@@ -77,6 +77,7 @@ beforeEach(() => {
   mocks.insert.mockReset();
   mocks.select.mockReset();
 
+  vi.stubEnv("VOICE_VAPI_ENABLED", "");
   vi.stubEnv("TWILIO_AUTH_TOKEN", TOKEN);
   vi.stubEnv("TWILIO_VOICE_WEBHOOK_URL", WEBHOOK_URL);
   vi.stubEnv("SUPABASE_URL", "https://storage.example.com");

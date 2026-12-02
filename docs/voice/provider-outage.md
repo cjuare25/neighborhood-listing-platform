@@ -53,19 +53,20 @@ On December 1, 2026:
 - All 88 project tests passed.
 - Production build, TypeScript, lint, and diff checks passed.
 
-These are locally verified fallback components, not a completed
-provider-outage integration.
+Fallback components and gated startup integration are locally tested.
+Live provider-outage recovery remains unverified.
 
 Remaining:
-- Connect recovery to an actual upstream failure or carrier fallback.
-- Verify controlled provider HTTP 500/503 triggers.
+- Verify the gated startup-failure path with a real provider and carrier.
+- Verify real-provider HTTP 500/503 triggers; mocked responses are tested.
 - Make audio and callbacks reachable by Twilio; a protected Preview
   deployment is not automatically accessible to carrier requests.
 - Configure the canonical public origin for the target deployment.
 - Verify telephone playback and completed voicemail capture.
 - Verify recovery after an in-progress AI call fails.
 
-The current main Twilio handler still does not connect to Vapi.
+The main Twilio handler attempts Vapi only when
+`VOICE_VAPI_ENABLED=enabled`. Leave this setting unset on the trial.
 The inspected Twilio trial blocks Record and Stream.
 Leave `VOICE_VOICEMAIL_ENABLED` unset on that trial setup.
 
@@ -84,3 +85,64 @@ Verified against the running local Next.js server:
 This verifies the local HTTP endpoint and audio delivery.
 Automatic provider-failure triggering, telephone playback, and voicemail
 capture remain unverified.
+
+## Gated startup integration — December 2, 2026
+
+The main Twilio handler now has a Vapi startup branch controlled by
+VOICE_VAPI_ENABLED=enabled. The setting remains unset on the trial.
+
+Code references:
+
+- src/lib/voice/vapi-call.ts: bounded provider request and classified errors.
+- src/lib/voice/call-receipt.ts: reservation, replay, and response completion.
+- src/app/api/voice/twilio/route.ts: gated mapped-call integration.
+- src/app/api/voice/twilio/route.vapi.test.ts: handler integration tests.
+- supabase/migrations/20261202093000_allow_voice_receipt_response_update.sql:
+  grants service_role permission to update response_twiml.
+
+The migration has been created locally and has not been applied.
+
+### Reservation behavior
+
+Before requesting a provider session, the handler inserts a receipt
+containing a recovery redirect. The unique CallSid determines ownership.
+
+Only the successful reservation owner requests a provider session.
+Successful connection TwiML replaces the saved recovery response.
+Duplicate requests replay the saved response without repeating creation.
+
+An overlapping duplicate can receive the recovery response while the
+first request is still running. Failed or interrupted attempts are not
+automatically retried. If provider creation succeeds but saving fails,
+the provider session may exist while the saved response remains fallback.
+This favors at-most-once creation attempts over automatic retry.
+
+Do not delete an active reservation to force a retry.
+
+### Startup failure recovery
+
+Provider errors, including mocked HTTP 500 and 503 responses, produce
+HTTP 200 TwiML redirecting to the signed recovery callback.
+
+That callback produces prerecorded Play instructions. Voicemail remains
+disabled unless explicitly enabled in a supported setup.
+
+The provider deadline includes response-body reading. The handler reduces
+the provider time budget when earlier database work consumes time.
+
+### Verification scope
+
+- All 114 project tests passed.
+- Production build, TypeScript, lint, and diff checks passed.
+- Tests covered startup recovery for mocked HTTP 500 and 503 responses.
+- Tests exercised the signed recovery handler after the generated redirect.
+- Overlapping callbacks started one provider operation in simulated storage.
+- Disabled integration, unmapped numbers, and unauthorized requests did not
+  contact the provider.
+
+These tests use simulated provider and database responses.
+They do not establish real database concurrency, live Vapi connectivity,
+carrier redirect execution, telephone playback, or voicemail capture.
+
+Recovery after an already-connected AI session fails remains unimplemented.
+Keep VOICE_VAPI_ENABLED and VOICE_VOICEMAIL_ENABLED unset on the trial.

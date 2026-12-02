@@ -4,6 +4,15 @@ import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import twilio from "twilio";
 import {
+  createVoiceReceiptStore,
+  withVoiceCallReceipt,
+} from "../../../../lib/voice/call-receipt";
+import {
+  requestVapiCallTwiml,
+  VapiCallError,
+  VAPI_CALL_TIMEOUT_MS,
+} from "../../../../lib/voice/vapi-call";
+import {
   buildUnmappedListingTwiml,
   resolveVoiceListing,
 } from "../../../../lib/voice/routing";
@@ -154,11 +163,75 @@ export async function POST(request: Request) {
       },
     });
 
+    const deadlineAt = Date.now() + 4000;
     const deadline = AbortSignal.timeout(4000);
     const listing = await resolveVoiceListing(
       dialedNumber,
       createSupabaseListingLookup(supabase, deadline),
     );
+
+    if (listing && process.env.VOICE_VAPI_ENABLED === "enabled") {
+      const recoveryUrl = new URL(
+        "/api/voice/twilio/recovery/fallback",
+        webhookUrl,
+      );
+      if (recoveryUrl.protocol !== "https:") {
+        throw new Error("Voice recovery requires HTTPS.");
+      }
+
+      const recovery = new twilio.twiml.VoiceResponse();
+      recovery.redirect({ method: "POST" }, recoveryUrl.href);
+      const recoveryTwiml = recovery.toString();
+
+      const result = await withVoiceCallReceipt(
+        createVoiceReceiptStore(supabase, deadline),
+        callSid,
+        recoveryTwiml,
+        async () => {
+          try {
+            // Leave time to persist the response within the storage deadline.
+            const remainingMs = Math.min(
+              VAPI_CALL_TIMEOUT_MS,
+              deadlineAt - Date.now() - 250,
+            );
+            if (remainingMs < 1) {
+              throw new VapiCallError("VAPI_TIMEOUT");
+            }
+
+            const prepared = await requestVapiCallTwiml(
+              {
+                customerNumber: params.From ?? "",
+                propertyId: listing.id,
+              },
+              {
+                privateKey: process.env.VAPI_PRIVATE_KEY ?? "",
+                phoneNumberId: process.env.VAPI_PHONE_NUMBER_ID ?? "",
+                assistantId: process.env.VAPI_ASSISTANT_ID ?? "",
+              },
+              fetch,
+              remainingMs,
+            );
+
+            return prepared.twiml;
+          } catch (error) {
+            console.info(JSON.stringify({
+              event: "twilio.voice.provider_failed",
+              code: error instanceof VapiCallError
+                ? error.code
+                : "VAPI_UNAVAILABLE",
+              ...(error instanceof VapiCallError &&
+                error.status !== undefined
+                ? { status: error.status }
+                : {}),
+            }));
+            return recoveryTwiml;
+          }
+        },
+      );
+
+      logVoiceEvent(result.replayed ? "replayed" : "accepted", callSid);
+      return xmlResponse(result.twiml);
+    }
 
     let responseTwiml: string;
 

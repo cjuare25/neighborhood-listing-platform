@@ -44,6 +44,7 @@ export async function requestVapiCallTwiml(
   input: z.infer<typeof inputSchema>,
   config: z.infer<typeof configSchema>,
   transport: typeof fetch = fetch,
+  timeoutMs = VAPI_CALL_TIMEOUT_MS,
 ) {
   const parsedInput = inputSchema.safeParse(input);
   const parsedConfig = configSchema.safeParse(config);
@@ -55,6 +56,14 @@ export async function requestVapiCallTwiml(
     throw new VapiCallError("VAPI_CONFIGURATION");
   }
 
+  if (
+    !Number.isInteger(timeoutMs) ||
+    timeoutMs < 1 ||
+    timeoutMs > VAPI_CALL_TIMEOUT_MS
+  ) {
+    throw new VapiCallError("VAPI_CONFIGURATION");
+  }
+
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -63,7 +72,7 @@ export async function requestVapiCallTwiml(
       const error = new VapiCallError("VAPI_TIMEOUT");
       reject(error);
       controller.abort(error);
-    }, VAPI_CALL_TIMEOUT_MS);
+    }, timeoutMs);
   });
 
   const operation = async () => {
