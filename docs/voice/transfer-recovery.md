@@ -83,3 +83,11 @@ remain unverified.
 
 An earlier browser-call attempt ended with Transfer Failed.
 It is not evidence of an unanswered telephone destination.
+
+## Locally prepared SMS sender
+
+A disabled-by-default sender and 17 simulated-transport tests are now
+prepared. Automatic transfer-failure triggering, persistent duplicate
+protection, actual delivery, and handling of replies remain unfinished.
+
+See [SMS follow-up scope](sms-follow-up.md).
