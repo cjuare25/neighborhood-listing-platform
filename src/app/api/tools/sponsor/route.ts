@@ -4,6 +4,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { getVoiceSponsors } from "../../../../lib/voice/supabase-sponsors";
+import { delayedSponsorFetch } from "../../../../lib/voice/sponsor-lab-fetch";
 import { SponsorTimeoutError } from "../../../../lib/voice/sponsor-timeout";
 
 export const runtime = "nodejs";
@@ -65,8 +66,22 @@ export async function POST(request: Request) {
   }
 
   try {
+    const labTimeout =
+      process.env.VERCEL_ENV === "preview" &&
+      process.env.VOICE_SPONSOR_TIMEOUT_LAB === "enabled" &&
+      request.headers.get("x-voice-lab-scenario") === "sponsor-timeout" &&
+      input.propertyId === "a6100000-0000-4000-8000-000000000001";
+
+    if (labTimeout) {
+      console.info(JSON.stringify({
+        event: "voice.sponsor.lab_delay_enabled",
+        delay_ms: 3000,
+      }));
+    }
+
     const client = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
+      ...(labTimeout ? { global: { fetch: delayedSponsorFetch } } : {}),
     });
     const sponsors = await getVoiceSponsors(client, input.propertyId);
     return json({ sponsors }, 200);
