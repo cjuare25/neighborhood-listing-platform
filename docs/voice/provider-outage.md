@@ -169,3 +169,25 @@ The response-update migration remained unapplied.
 This verifies real database reservation and fallback replay.
 It does not verify successful receipt completion, live provider creation,
 duplicate assistant-stream prevention, or telephone recovery.
+
+## Real Supabase completion verification — December 2, 2026
+
+Verification timestamp: 2026-12-02T09:34:08.110Z.
+
+Using a new synthetic CallSid and the real receipt helper:
+
+- The reservation was completed with a synthetic response.
+- A retry replayed that completed response.
+- The simulated provider operation ran exactly once.
+- Exactly one stored receipt contained the completed response.
+- Synthetic receipt cleanup completed successfully.
+
+The test succeeded with existing effective service-role permissions.
+The response-update migration remained unapplied.
+
+Combined with the earlier concurrency test, this verifies real database
+reservation, fallback replay, response completion, and completed-response
+replay. No Vapi call was made, and no caller data was used.
+
+Live provider creation, duplicate assistant-stream prevention, and
+telephone execution of the gated integration remain unverified.
