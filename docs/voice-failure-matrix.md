@@ -21,7 +21,7 @@ Reproduction script: `scripts/verify-voice-routing.mjs`.
 | 4. Duplicate callback | Resend the same signed synthetic CallSid | [POST → duplicate-key/replay branch](https://github.com/cjuare25/neighborhood-listing-platform/blob/0ea43fffa9ca9b7a4b792dfcd57cb5e970892db8/src/app/api/voice/twilio/route.ts#L191) | Verified HTTP 200 with identical TwiML and exactly one stored receipt | Cached response verified. Prevention of duplicate assistant streams remains unverified because Vapi is not connected. |
 | 5. Unavailable human | Human-transfer request reached an automated password-entry prompt | [transfer_call_tool v4: transferAssistant and fallbackPlan](voice/transfer-recovery.md#configuration-reference) | Vapi logged call.transferCancelled; Nia spoke the configured fallback | Caller continued and received correct demonstration office hours. Automated-destination recovery verified; busy/no-answer, voicemail classification, SMS, and Next.js/Twilio integration remain unverified. |
 | 6. Recording refusal | Web caller requests no recording | [Vapi v7 NR-02, handoff_tool, destination v3 NR-01](voice/recording-refusal.md#configuration-reference) | Handoff succeeded; destination acknowledged no audio recording and continued with correct office hours | Web-call audio cutoff supported by shortened artifact and playback excluding acknowledgment. Earlier audio and text remain retained; immediate cutoff and Next.js/Twilio path unverified. |
-| 7. Provider outage | Vapi/Google outage not exercised yet | Existing storage-error fallback is insufficient for this row; upstream outage/voicemail recovery is pending | Storage fallback has unit-test coverage, but provider-outage recovery is not verified | Offline announcement and voicemail remain unverified |
+| 7. Provider outage | Actual provider HTTP 500/503 trigger remains unconnected | [Fallback builders, signed callbacks, and prerecorded WAV](voice/provider-outage.md#code-references) | 31 component tests pass; offline Play and consent-gated Record instructions verified locally | Components prepared only. Live failure routing, telephone playback, and voicemail capture unverified; trial Record/Stream restrictions remain. |
 
 ## Observed routing verification
 
@@ -63,7 +63,7 @@ connection to Vapi.
 
 The existing storage-error Say/Hangup response does not establish
 provider-500/503 recovery, prerecorded offline playback, or voicemail.
-Scenario 7 remains unimplemented and live verification remains blocked.
+Scenario 7 integration remains unimplemented and live verification remains blocked. Locally tested fallback components are now documented in docs/voice/provider-outage.md.
 
 Source:
 https://www.twilio.com/docs/usage/trials/try-out-voice#blocked-verbs
