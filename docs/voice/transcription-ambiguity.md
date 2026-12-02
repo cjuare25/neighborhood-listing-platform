@@ -44,3 +44,31 @@ Result: spelling clarification and confirmation passed.
 Scope: Vapi browser call only. No numeric STT-confidence score was
 observed. This does not verify the below-0.45 threshold, a property
 lookup, or the integrated Twilio telephone path.
+
+## Observed telephone test — December 2, 2026
+
+An inbound call at approximately 00:58 Pacific Time used
+Neighborhood Leasing Assistant v7. The displayed duration was 35 seconds.
+
+The transcript captured the caller expressing uncertainty:
+"I'm asking about a property on Maple or maybe Maple Street.
+I'm not sure."
+
+Observed sequence:
+
+1. Nia requested that the caller spell the street name.
+2. Caller answered "M-A-P-L-E."
+3. Nia read back Maple Street and asked for confirmation.
+4. Caller answered "Yes, that's correct."
+5. Nia acknowledged the confirmation and requested the property's ZIP code.
+
+Result: spelling clarification, readback, confirmation, and continued
+conversation verified on the Vapi telephone path.
+
+The transcript normalized both alternatives to Maple.
+This demonstrates recovery from expressed uncertainty.
+It does not establish a measured STT-confidence value below 0.45,
+a successful property lookup, or Next.js/Twilio webhook integration.
+
+The rule was originally documented in v5; this telephone test used v7.
+The earlier browser-test scope above applies to that earlier test.
