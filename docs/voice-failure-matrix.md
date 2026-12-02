@@ -49,3 +49,21 @@ Recovery output:
 - The new voice implementation has not yet been merged or verified
   on the production telephone path.
 - Keep PR #12 as a draft while the remaining cases are implemented.
+
+## Provider-outage verification blocker
+
+Inspection on December 1, 2026 confirmed that the current
+`src/app/api/voice/twilio/route.ts` does not contact Vapi:
+mapped calls receive a property greeting followed by Hangup.
+
+Twilio's current trial documentation lists Record and Stream
+among blocked TwiML verbs. Therefore, the inspected trial setup
+cannot establish live voicemail capture or a Twilio Media Streams
+connection to Vapi.
+
+The existing storage-error Say/Hangup response does not establish
+provider-500/503 recovery, prerecorded offline playback, or voicemail.
+Scenario 7 remains unimplemented and live verification remains blocked.
+
+Source:
+https://www.twilio.com/docs/usage/trials/try-out-voice#blocked-verbs
