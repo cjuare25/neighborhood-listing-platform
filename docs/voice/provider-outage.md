@@ -71,3 +71,16 @@ Leave `VOICE_VOICEMAIL_ENABLED` unset on that trial setup.
 
 Source:
 https://www.twilio.com/docs/usage/trials/try-out-voice#blocked-verbs
+
+## Local HTTP verification
+
+Verified against the running local Next.js server:
+
+- Unsigned fallback POST returned HTTP 403.
+- Correctly signed fallback POST returned HTTP 200 with Play instructions.
+- With voicemail disabled, the response contained no Record instruction.
+- The audio URL returned HTTP 200 and matched the documented SHA-256.
+
+This verifies the local HTTP endpoint and audio delivery.
+Automatic provider-failure triggering, telephone playback, and voicemail
+capture remain unverified.
