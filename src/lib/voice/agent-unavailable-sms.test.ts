@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
+import type { AgentSmsReceiptStore } from "./agent-sms-receipt";
+
 import {
   AGENT_UNAVAILABLE_MESSAGE,
   sendAgentUnavailableSms,
@@ -17,7 +19,19 @@ const accountSid = `AC${"a".repeat(32)}`;
 const authToken = "b".repeat(32);
 const messageSid = `SM${"c".repeat(32)}`;
 
+let receipts: AgentSmsReceiptStore;
+
 beforeEach(() => {
+  const reserved = new Set<string>();
+  receipts = {
+    reserve: vi.fn(async (id: string) => {
+      if (reserved.has(id)) return false;
+      reserved.add(id);
+      return true;
+    }),
+    accept: vi.fn(async () => undefined),
+    unconfirmed: vi.fn(async () => undefined),
+  };
   vi.stubEnv("VOICE_SMS_ENABLED", "enabled");
   vi.stubEnv("TWILIO_ACCOUNT_SID", accountSid);
   vi.stubEnv("TWILIO_AUTH_TOKEN", authToken);
@@ -35,7 +49,7 @@ describe("agent-unavailable SMS sender", () => {
     const transport = vi.fn<typeof fetch>();
 
     await expect(
-      sendAgentUnavailableSms(input, transport),
+      sendAgentUnavailableSms(input, transport, receipts),
     ).resolves.toEqual({ status: "disabled" });
 
     expect(transport).not.toHaveBeenCalled();
@@ -47,7 +61,7 @@ describe("agent-unavailable SMS sender", () => {
       const transport = vi.fn<typeof fetch>();
 
       await expect(
-        sendAgentUnavailableSms({ ...input, outcome }, transport),
+        sendAgentUnavailableSms({ ...input, outcome }, transport, receipts),
       ).resolves.toEqual({ status: "skipped" });
 
       expect(transport).not.toHaveBeenCalled();
@@ -62,7 +76,7 @@ describe("agent-unavailable SMS sender", () => {
       );
 
       await expect(
-        sendAgentUnavailableSms({ ...input, outcome }, transport),
+        sendAgentUnavailableSms({ ...input, outcome }, transport, receipts),
       ).resolves.toEqual({
         status: "accepted",
         messageSid,
@@ -78,7 +92,7 @@ describe("agent-unavailable SMS sender", () => {
       Response.json({ sid: messageSid, status: "queued" }, { status: 201 }),
     );
 
-    await sendAgentUnavailableSms(input, transport);
+    await sendAgentUnavailableSms(input, transport, receipts);
 
     const [url, init] = transport.mock.calls[0];
     expect(url).toBe(
@@ -102,7 +116,7 @@ describe("agent-unavailable SMS sender", () => {
     const transport = vi.fn<typeof fetch>();
 
     await expect(
-      sendAgentUnavailableSms({ ...input, to: "invalid" }, transport),
+      sendAgentUnavailableSms({ ...input, to: "invalid" }, transport, receipts),
     ).rejects.toMatchObject({ code: "SMS_INVALID_INPUT" });
 
     expect(transport).not.toHaveBeenCalled();
@@ -113,7 +127,7 @@ describe("agent-unavailable SMS sender", () => {
     const transport = vi.fn<typeof fetch>();
 
     await expect(
-      sendAgentUnavailableSms(input, transport),
+      sendAgentUnavailableSms(input, transport, receipts),
     ).rejects.toMatchObject({ code: "SMS_CONFIGURATION" });
 
     expect(transport).not.toHaveBeenCalled();
@@ -127,7 +141,7 @@ describe("agent-unavailable SMS sender", () => {
       );
 
       await expect(
-        sendAgentUnavailableSms(input, transport),
+        sendAgentUnavailableSms(input, transport, receipts),
       ).rejects.toMatchObject({
         code: "SMS_HTTP",
         status,
@@ -144,7 +158,7 @@ describe("agent-unavailable SMS sender", () => {
     );
 
     await expect(
-      sendAgentUnavailableSms(input, transport),
+      sendAgentUnavailableSms(input, transport, receipts),
     ).rejects.toMatchObject({ code: "SMS_RESPONSE" });
   });
 
@@ -154,7 +168,7 @@ describe("agent-unavailable SMS sender", () => {
       () => new Promise<Response>(() => {}),
     );
 
-    const pending = sendAgentUnavailableSms(input, transport);
+    const pending = sendAgentUnavailableSms(input, transport, receipts);
     const rejection = expect(pending).rejects.toMatchObject({
       code: "SMS_TIMEOUT",
     });
@@ -173,10 +187,110 @@ describe("agent-unavailable SMS sender", () => {
     );
 
     await expect(
-      sendAgentUnavailableSms(input, transport),
+      sendAgentUnavailableSms(input, transport, receipts),
     ).rejects.toMatchObject({
       code: "SMS_UNAVAILABLE",
       message: "Agent follow-up message could not be submitted.",
     });
   });
+
+  it("requires a receipt store before sending an eligible message", async () => {
+    const transport = vi.fn<typeof fetch>();
+
+    await expect(
+      sendAgentUnavailableSms(input, transport),
+    ).rejects.toMatchObject({ code: "SMS_RECEIPT_CONFIGURATION" });
+
+    expect(transport).not.toHaveBeenCalled();
+  });
+
+  it("repeated invocations submit one message", async () => {
+    const transport = vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({ sid: messageSid, status: "queued" }, { status: 201 }),
+    );
+
+    await sendAgentUnavailableSms(input, transport, receipts);
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).resolves.toEqual({ status: "duplicate" });
+
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(receipts.accept).toHaveBeenCalledWith(input.callId, messageSid);
+  });
+
+  it("overlapping invocations submit one message", async () => {
+    let finish!: (response: Response) => void;
+    const pending = new Promise<Response>((resolve) => { finish = resolve; });
+    const transport = vi.fn<typeof fetch>().mockImplementation(() => pending);
+
+    const first = sendAgentUnavailableSms(input, transport, receipts);
+    const duplicate = await sendAgentUnavailableSms(input, transport, receipts);
+
+    expect(duplicate).toEqual({ status: "duplicate" });
+    expect(transport).toHaveBeenCalledTimes(1);
+
+    finish(Response.json(
+      { sid: messageSid, status: "queued" },
+      { status: 201 },
+    ));
+
+    await expect(first).resolves.toMatchObject({
+      status: "accepted",
+      messageSid,
+    });
+  });
+
+  it("does not send when reservation storage fails", async () => {
+    vi.mocked(receipts.reserve).mockRejectedValue(
+      new Error("Private database diagnostic."),
+    );
+    const transport = vi.fn<typeof fetch>();
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).rejects.toMatchObject({
+      code: "SMS_RECEIPT",
+      message: "Agent follow-up message could not be submitted.",
+    });
+
+    expect(transport).not.toHaveBeenCalled();
+  });
+
+  it("does not retry a previous failed submission", async () => {
+    const transport = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response("Unavailable", { status: 503 }),
+    );
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).rejects.toMatchObject({ code: "SMS_HTTP", status: 503 });
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).resolves.toEqual({ status: "duplicate" });
+
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(receipts.unconfirmed).toHaveBeenCalledWith(input.callId);
+  });
+
+  it("does not resubmit when saving API acceptance fails", async () => {
+    vi.mocked(receipts.accept).mockRejectedValue(
+      new Error("Private database diagnostic."),
+    );
+    const transport = vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json({ sid: messageSid, status: "queued" }, { status: 201 }),
+    );
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).rejects.toMatchObject({ code: "SMS_RECEIPT" });
+
+    await expect(
+      sendAgentUnavailableSms(input, transport, receipts),
+    ).resolves.toEqual({ status: "duplicate" });
+
+    expect(transport).toHaveBeenCalledTimes(1);
+  });
+
 });

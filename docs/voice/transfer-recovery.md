@@ -86,8 +86,10 @@ It is not evidence of an unanswered telephone destination.
 
 ## Locally prepared SMS sender
 
-A disabled-by-default sender and 17 simulated-transport tests are now
-prepared. Automatic transfer-failure triggering, persistent duplicate
-protection, actual delivery, and handling of replies remain unfinished.
+A disabled-by-default sender now requires submission reservation.
+Its 23 sender tests and 10 receipt tests passed with simulated dependencies.
+Automatic transfer-failure triggering, real database verification,
+actual delivery, and handling of replies remain unfinished.
+The SMS receipt migration remains unapplied.
 
 See [SMS follow-up scope](sms-follow-up.md).

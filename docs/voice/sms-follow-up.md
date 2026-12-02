@@ -30,8 +30,8 @@ Acceptance or queuing is not proof of delivery.
 
 ## Local verification — December 2, 2026
 
-- All 17 sender tests passed using simulated transport.
-- All 131 project tests passed.
+- All 23 sender tests and 10 receipt tests passed using simulated dependencies.
+- All 147 project tests passed.
 - Production build, TypeScript, lint, and diff checks passed.
 - No real SMS messages were sent.
 
@@ -39,7 +39,7 @@ Acceptance or queuing is not proof of delivery.
 
 - Obtain a verified transfer-failure outcome and caller identity.
 - Connect that verified outcome to the sender.
-- Add persistent duplicate-message protection before enabling it.
+- Review the SMS receipt migration and verify reservation behavior against a real database before enabling it.
 - Handle ambiguous outcomes after timeouts without blindly resending.
 - Verify actual delivery and handling of replies.
 
@@ -52,3 +52,36 @@ than this custom body. Live custom-message recovery remains blocked.
 
 Source:
 https://www.twilio.com/docs/usage/trials
+
+## Persistent submission reservation — December 2, 2026
+
+Additional code references:
+
+- src/lib/voice/agent-sms-receipt.ts
+- src/lib/voice/agent-sms-receipt.test.ts
+- supabase/migrations/20261202100000_create_voice_sms_receipts.sql
+
+The sender now requires a receipt store before an enabled, eligible request
+can submit a message. Disabled or ineligible requests do not reserve a receipt.
+
+The proposed table uses a unique Vapi call ID to reserve one submission
+attempt per call. It stores submission status and an optional message SID,
+without phone numbers, message bodies, or transcripts.
+
+Only the reservation owner submits the message. Repeated and overlapping
+invocations return duplicate without resubmitting.
+
+Provider failures or uncertain outcomes retain an unconfirmed or reserved
+receipt. Failure to save API acceptance also prevents automatic resubmission.
+A previously accepted record is not downgraded after a lost database
+acknowledgment.
+
+The 33 targeted tests cover the sender and reservation helper together.
+Storage and Twilio responses are simulated; no SMS was sent.
+
+The migration remains unapplied. Real database behavior, automatic
+transfer-failure triggering, delivery, and handling of replies remain
+unverified. Leave VOICE_SMS_ENABLED unset.
+
+Do not delete an active or uncertain reservation to force a retry.
+API acceptance is not proof of delivery.
