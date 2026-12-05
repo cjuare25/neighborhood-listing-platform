@@ -1,0 +1,178 @@
+{
+  "purpose": "Generation-only compatibility projection",
+  "source": "schemas/listing-catalog.schema.json",
+  "experiment_property_count": 5,
+  "omitted_keywords": [
+    {
+      "path": "$",
+      "keyword": "$schema",
+      "value": "https://json-schema.org/draft/2020-12/schema"
+    },
+    {
+      "path": "$.properties.synthetic",
+      "keyword": "const",
+      "value": true
+    },
+    {
+      "path": "$.properties.as_of_date",
+      "keyword": "format",
+      "value": "date"
+    },
+    {
+      "path": "$.properties.as_of_date",
+      "keyword": "pattern",
+      "value": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    {
+      "path": "$.properties.properties.items.properties.property_id",
+      "keyword": "format",
+      "value": "uuid"
+    },
+    {
+      "path": "$.properties.properties.items.properties.property_id",
+      "keyword": "pattern",
+      "value": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.street",
+      "keyword": "minLength",
+      "value": 1
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.street",
+      "keyword": "maxLength",
+      "value": 200
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.street",
+      "keyword": "pattern",
+      "value": "\\S"
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.city",
+      "keyword": "minLength",
+      "value": 1
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.city",
+      "keyword": "maxLength",
+      "value": 200
+    },
+    {
+      "path": "$.properties.properties.items.properties.address.properties.city",
+      "keyword": "pattern",
+      "value": "\\S"
+    },
+    {
+      "path": "$.properties.properties.items.properties.address",
+      "keyword": "additionalProperties",
+      "value": false
+    },
+    {
+      "path": "$.properties.properties.items.properties.price",
+      "keyword": "multipleOf",
+      "value": 0.01
+    },
+    {
+      "path": "$.properties.properties.items.properties.bathrooms",
+      "keyword": "multipleOf",
+      "value": 0.5
+    },
+    {
+      "path": "$.properties.properties.items.properties.zip_code",
+      "keyword": "pattern",
+      "value": "^\\d{5}$"
+    },
+    {
+      "path": "$.properties.properties.items.properties.local_sponsors.items.properties.sponsor_id",
+      "keyword": "format",
+      "value": "uuid"
+    },
+    {
+      "path": "$.properties.properties.items.properties.local_sponsors.items.properties.sponsor_id",
+      "keyword": "pattern",
+      "value": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    {
+      "path": "$.properties.properties.items.properties.local_sponsors.items",
+      "keyword": "additionalProperties",
+      "value": false
+    },
+    {
+      "path": "$.properties.properties.items",
+      "keyword": "additionalProperties",
+      "value": false
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.sponsor_id",
+      "keyword": "format",
+      "value": "uuid"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.sponsor_id",
+      "keyword": "pattern",
+      "value": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.name",
+      "keyword": "minLength",
+      "value": 1
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.name",
+      "keyword": "maxLength",
+      "value": 200
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.name",
+      "keyword": "pattern",
+      "value": "\\S"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.destination_url",
+      "keyword": "pattern",
+      "value": "^https:\\/\\/"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.zip_code",
+      "keyword": "pattern",
+      "value": "^\\d{5}$"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.start_date",
+      "keyword": "format",
+      "value": "date"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.start_date",
+      "keyword": "pattern",
+      "value": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.end_date",
+      "keyword": "format",
+      "value": "date"
+    },
+    {
+      "path": "$.properties.sponsors.items.properties.end_date",
+      "keyword": "pattern",
+      "value": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    {
+      "path": "$.properties.sponsors.items",
+      "keyword": "additionalProperties",
+      "value": false
+    },
+    {
+      "path": "$",
+      "keyword": "additionalProperties",
+      "value": false
+    },
+    {
+      "path": "$",
+      "keyword": "title",
+      "value": "Synthetic neighborhood listing catalog"
+    }
+  ],
+  "enforcement": "The unchanged local validator remains authoritative."
+}

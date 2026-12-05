@@ -1,0 +1,210 @@
+Ambiguous Business Rules
+Before changing the schema or validator, the following rules are underspecified between the requirements and the proposed JSON Schema:
+Property count (5 vs. minItems: 1): The requirements state that the generation experiment will request exactly five properties, whereas the schema specifies "minItems": 1 with no upper bound. It is unclear whether 5 is a contract-wide invariant or an experiment-level assertion checked outside the schema.
+Zero-value boundaries on property metrics:
+price allows 0 ("minimum": 0). Can a property for sale be listed at $0.00, or must sale prices be strictly positive?
+square_feet, bedrooms, and bathrooms all allow 0. 0 bedrooms makes sense for a studio, and 0 bathrooms/square_feet might represent vacant land—but if listings are strictly residential homes, square_feet: 0 or bathrooms: 0 may be invalid.
+bathrooms enforces multipleOf: 0.5. It is unclear whether quarter-baths (0.25, 0.75) are intentionally excluded.
+Sentinel UUIDs (00000000-... and ffffffff-...): The UUID regex explicitly permits the nil UUID and max UUID. Are these intentionally allowed, or should real generated UUIDs (e.g., v4) be required?
+Address vs. zip_code placement and geography:
+zip_code sits at the root of each Property rather than inside address alongside street, city, state, and country.
+country: "US" is paired with a 50-state + DC enum; US territories (PR, VI, GU, etc.) are excluded.
+No rule states whether city, state, and zip_code must correspond to a real, mutually consistent geographic location.
+Sponsor eligibility, linking, and dates:
+Can a PENDING or REJECTED sponsor be referenced in property.local_sponsors, or accrue impressions > 0?
+Must start_date and end_date satisfy start_date <= end_date or strictly start_date < end_date?
+How do start_date and end_date relate to the catalog-level as_of_date? Can an expired or not-yet-started campaign appear in local_sponsors or have impressions > 0?
+Does sponsor.zip_code (target ZIP) need to match property.zip_code, or can nearby properties in adjacent ZIPs be linked up to some maximum distance_miles?
+Can local_sponsors be empty ([]), and is there a maximum number of sponsors per property?
+Can multiple distinct sponsor_ids share the same name?
+Amenities rules:
+Can amenities be empty ([])?
+The schema sets maxItems: 6 (matching the 6 enum values) but omits uniqueItems: true, leaving duplicate rejection solely to the business validator.
+Catalog metadata (synthetic, as_of_date): These root fields are required by the schema (synthetic must be true) even though they are not listed in the property/sponsor requirements; confirm whether they remain mandatory in non-synthetic environments or only in this lab.
+2. Normalization Problems, Keys, and Relationships
+Keys and Relationships
+In a normalized relational model, the three core entities have the following keys and relationships:
+Property:
+Primary Key: property_id (UUID)
+Attributes: price, bedrooms, bathrooms, square_feet, address (street, city, state, country), zip_code
+Sponsor:
+Primary Key: sponsor_id (UUID)
+Attributes: name, tier, status, destination_url, zip_code, start_date, end_date
+PropertySponsor (represented in JSON as items in property.local_sponsors):
+Composite Primary Key: (property_id, sponsor_id)
+Foreign Keys: property_id (inherited from the parent Property object)
+→
+→
+ Property.property_id; sponsor_id
+→
+→
+ Sponsor.sponsor_id
+Link Attributes: distance_miles, impressions
+Cardinality: Property and Sponsor have a many-to-many (M:N) relationship resolved by PropertySponsor (Property 1:N PropertySponsor, Sponsor 1:N PropertySponsor).
+Normalization Problems in the Proposed Schema
+Sponsor and Campaign conflation (2NF/3NF violation if extended):
+Sponsor combines stable advertiser identity (sponsor_id, name) with campaign-specific attributes (tier, status, destination_url, zip_code, start_date, end_date). The requirements note "This lab assumes one campaign per sponsor." If a sponsor later runs multiple campaigns (concurrently in different ZIPs or sequentially across date ranges), you would have to duplicate the sponsor under new sponsor_ids, breaking entity identity and cross-campaign reporting.
+Embedded repeating groups (local_sponsors and amenities on Property):
+Nesting PropertySponsor inside Property is convenient for a read-heavy JSON document, but it prevents JSON Schema from enforcing (property_id, sponsor_id) uniqueness or checking that sponsor_id exists in sponsors[]. In relational storage, it must be extracted into a property_sponsors table.
+amenities is a multi-valued array on Property without uniqueItems: true, which violates 1NF if persisted directly as a single column/array without deduplication.
+Split address and transitive location dependency:
+Placing zip_code outside address splits a cohesive value object.
+Storing city, state, and zip_code together introduces a transitive dependency (ZIP codes largely determine state and primary city), creating risk of contradictory edits unless validated together.
+Mixing catalog structure with telemetry (impressions):
+Storing impressions as a scalar integer inside PropertySponsor mixes static relationship data with time-varying analytics counters, which have no meaning without as_of_date (or a time-windowed event log).
+3. Free-Text Amenities vs. Controlled Values vs. Join Table
+Dimension	Free-Text Array (string[])	Controlled Values (enum[] in JSON)	Join Table (Amenity + PropertyAmenity)
+Data integrity	Poor: typos, synonyms ("AC", "A/C", "air conditioning"), and casing drift.	High for typos/synonyms; still allows duplicates unless uniqueItems: true is set.	Highest: composite PK (property_id, amenity_id) prevents duplicates; FK prevents invalid codes.
+Search & filtering	Unreliable without NLP or manual normalization.	Reliable exact-match filtering on known enum tokens.	Optimal: indexed SQL joins support fast faceted search and counts.
+Schema evolution	Zero schema changes needed for new amenities.	Requires editing and redeploying JSON Schema/code whenever an amenity is added or retired.	Data-driven: adding/retiring amenities is a reference-table insert/flag update, not a code deploy.
+Expressiveness	Can capture nuance (e.g., "2-car heated garage").	Flat flags only; cannot attach per-property details (e.g., spaces: 2).	Can store display labels, categories, localization, and link-level attributes on PropertyAmenity.
+LLM / JSON exchange	Prone to drift and prompt-following noise.	Very strong fit for structured JSON generation and strict validation.	Requires flattening to codes/objects in JSON payloads and hydrating/syncing in persistence.
+Practical takeaway: Use controlled enum values (with uniqueItems: true) in the JSON payload for reliable LLM generation and validation, and map them to a reference + join table in the relational database.
+4. Structural Schema Checks vs. Business Checks vs. External Facts
+A. Structural JSON Schema Checks (Draft 2020-12)
+Enforceable directly by the schema validator without custom application logic:
+Object shapes & closed schemas: Required properties (synthetic, as_of_date, properties, sponsors, etc.) and additionalProperties: false at root, property, address, local_sponsors[], and sponsors[].
+Types & numeric ranges: synthetic is boolean true; price >= 0 (multipleOf: 0.01); bathrooms >= 0 (multipleOf: 0.5); bedrooms, square_feet, and impressions are integers in [0, 9007199254740991]; distance_miles >= 0.
+String formats, lengths & patterns: Valid calendar date strings (including leap-year rules) on as_of_date, start_date, end_date; UUID regex on property_id and sponsor_id; 5-digit ^\d{5}$ on zip_code; ^https:// on destination_url; minLength/maxLength/\S on street, city, name.
+Enums & array sizes: state (50 states + DC), country: "US", amenities enum (maxItems: 6), tier, status, and properties minItems: 1. (Note: uniqueItems: true on amenities and minItems/maxItems: 5 on properties are also structural checks if added to the schema.)
+B. Business Checks (Cross-Field / Relational Payload Validation)
+Require the separate business validator over the parsed JSON structure:
+Primary key uniqueness: No duplicate property_id across properties[], and no duplicate sponsor_id across sponsors[].
+Composite key uniqueness: No duplicate sponsor_id inside a single property's local_sponsors[].
+Duplicate amenities: Currently checked here because uniqueItems: true is missing from the schema.
+Referential integrity: Every local_sponsors[].sponsor_id must exist in root sponsors[].
+Date & lifecycle ordering: start_date <= end_date (or <) per sponsor; rules tying campaign dates and status (APPROVED vs. PENDING/REJECTED) to local_sponsors inclusion and impressions.
+Cross-entity geographic/count policies: Any maximum distance_miles threshold, ZIP-matching rule between Property and Sponsor, or the experiment-specific rule that properties.length == 5.
+C. Facts That Cannot Be Verified from JSON Alone
+Require external systems, authoritative databases, or real-world verification:
+Geospatial & USPS validity: Whether street, city, state, and zip_code represent a real physical address, whether city/state actually match zip_code, and whether distance_miles is geographically accurate.
+Physical property truth: Whether the home actually has the claimed bedrooms, bathrooms, square_feet, amenities, or realistic price.
+URL reachability & ownership: Whether destination_url resolves over DNS/TLS, returns a valid page, is free of malicious redirects, and belongs to the named sponsor.
+Authoritative identity & telemetry: Whether the sponsor legally exists, holds APPROVED status in the live system, or truly recorded impressions; and whether IDs collide with historical records outside this JSON snapshot.
+Provenance: Whether the JSON was preserved verbatim from the raw model output without post-processing.
+5. Fictional Property Example and Invalid Variants
+The examples below represent a single element of properties[] (assuming 22222222-2222-4222-8222-222222222222 exists in root sponsors[] during full-catalog business validation). All names, addresses, and IDs are fictional.
+Valid Property Example
+JSON
+{
+  "property_id": "11111111-1111-4111-8111-111111111111",
+  "address": {
+    "street": "100 Fictional Elm Court",
+    "city": "Oakhollow",
+    "state": "WA",
+    "country": "US"
+  },
+  "price": 425000.00,
+  "bedrooms": 3,
+  "bathrooms": 2.5,
+  "square_feet": 1920,
+  "amenities": [
+    "parking",
+    "air_conditioning",
+    "in_unit_laundry"
+  ],
+  "zip_code": "98000",
+  "local_sponsors": [
+    {
+      "sponsor_id": "22222222-2222-4222-8222-222222222222",
+      "distance_miles": 1.2,
+      "impressions": 340
+    }
+  ]
+}
+Expected result: Passes all structural JSON Schema rules for properties.items (all 9 required keys present, valid v4-style UUIDs, valid state enum and "US" constant, non-negative multiples/integers, valid 5-digit ZIP string, valid amenity tokens, and no additional properties).
+Invalid Variant 1: Missing ID
+(Omit "property_id" from the valid example)
+JSON
+{
+  "address": {
+    "street": "100 Fictional Elm Court",
+    "city": "Oakhollow",
+    "state": "WA",
+    "country": "US"
+  },
+  "price": 425000.00,
+  "bedrooms": 3,
+  "bathrooms": 2.5,
+  "square_feet": 1920,
+  "amenities": ["parking", "air_conditioning", "in_unit_laundry"],
+  "zip_code": "98000",
+  "local_sponsors": []
+}
+Expected rejection: Fails the required keyword on properties.items because "property_id" is in "required" and is absent from the object.
+Invalid Variant 2: Negative Price
+(Set "price": -425000 on the valid example)
+JSON
+{
+  "property_id": "11111111-1111-4111-8111-111111111111",
+  "address": {
+    "street": "100 Fictional Elm Court",
+    "city": "Oakhollow",
+    "state": "WA",
+    "country": "US"
+  },
+  "price": -425000,
+  "bedrooms": 3,
+  "bathrooms": 2.5,
+  "square_feet": 1920,
+  "amenities": ["parking", "air_conditioning", "in_unit_laundry"],
+  "zip_code": "98000",
+  "local_sponsors": []
+}
+Expected rejection: Fails "minimum": 0 on properties.items.properties.price because -425000 < 0.
+Invalid Variant 3: Bad ZIP
+(Set "zip_code": "9800A" on the valid example)
+JSON
+{
+  "property_id": "11111111-1111-4111-8111-111111111111",
+  "address": {
+    "street": "100 Fictional Elm Court",
+    "city": "Oakhollow",
+    "state": "WA",
+    "country": "US"
+  },
+  "price": 425000.00,
+  "bedrooms": 3,
+  "bathrooms": 2.5,
+  "square_feet": 1920,
+  "amenities": ["parking", "air_conditioning", "in_unit_laundry"],
+  "zip_code": "9800A",
+  "local_sponsors": []
+}
+Expected rejection: Fails "pattern": "^\\d{5}$" on properties.items.properties.zip_code because "9800A" contains a non-digit character (likewise, "9800" or "98000-1234" would fail the exact 5-digit pattern, and numeric 98000 would fail "type": "string").
+Invalid Variant 4: Unknown Field
+(Add "hoa_fee": 150 to the valid example)
+JSON
+{
+  "property_id": "11111111-1111-4111-8111-111111111111",
+  "address": {
+    "street": "100 Fictional Elm Court",
+    "city": "Oakhollow",
+    "state": "WA",
+    "country": "US"
+  },
+  "price": 425000.00,
+  "bedrooms": 3,
+  "bathrooms": 2.5,
+  "square_feet": 1920,
+  "amenities": ["parking", "air_conditioning", "in_unit_laundry"],
+  "zip_code": "98000",
+  "local_sponsors": [],
+  "hoa_fee": 150
+}
+Expected rejection: Fails "additionalProperties": false on properties.items because "hoa_fee" is not declared in properties.items.properties.
+6. Focused Recommendations
+Necessary Corrections (Do Now)
+Enforce unique amenities in the schema: Add "uniqueItems": true to properties.items.properties.amenities so duplicate amenities are caught structurally alongside the enum and maxItems: 6 checks.
+Tighten destination_url validation: Currently "^https:\\/\\/" accepts "https://" or strings containing spaces. Add "format": "uri", "maxLength": 2048, and a stricter host/path pattern (e.g., requiring a non-whitespace authority after https://).
+Resolve the 5-property cardinality mismatch: Either set "minItems": 5, "maxItems": 5 on properties in an experiment-specific schema variant, or explicitly document that the shared catalog schema allows minItems: 1 while the experiment validator enforces len(properties) == 5.
+Consolidate zip_code and clarify numeric floors:
+Move zip_code inside address (or explicitly document why it is kept at the Property root).
+Confirm whether price and square_feet should use "exclusiveMinimum": 0 (or "minimum": 1) for residential sale listings, and note that floating-point multipleOf: 0.01 can exhibit IEEE-754 precision edge cases in some JSON Schema validators (if exact monetary arithmetic is critical, prefer integer price_cents in future revisions).
+Remove nil/max sentinel UUIDs from the regex (unless explicitly required as placeholders) so 00000000-0000-0000-0000-000000000000 and ffffffff-ffff-ffff-ffff-ffffffffffff cannot pass as real IDs.
+Codify the ambiguous business-validator rules: Explicitly define rules for start_date <= end_date, whether PENDING/REJECTED sponsors can appear in local_sponsors or have impressions > 0, and whether distance_miles or zip_code proximity is bounded.
+Optional Future Extensions (Defer Past This Lab)
+Separate Campaign from Sponsor: Introduce a campaigns collection (campaign_id, sponsor_id FK, tier, status, destination_url, target_zip_code, start_date, end_date) and link local_sponsors to campaign_id once multiple campaigns per sponsor are supported.
+Persist amenities via a join table + reference table: Move from a flat enum list to amenities and property_amenities tables so new amenity types and structured details (e.g., garage spaces) do not require schema redeployments.
+Expand address and property metadata: Support optional unit/street_line_2, ZIP+4, property_type (to distinguish land from homes), listing_status, currency, and geocoded coordinates (latitude, longitude) so distance_miles can be computed rather than assumed.
+Replace scalar impressions with event/rollup metrics: Track impressions in an append-only event stream or a date-keyed reporting table rather than directly on the catalog link.

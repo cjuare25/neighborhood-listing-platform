@@ -17,9 +17,9 @@ export default function ListingExplorer({
     minBedrooms: 0,
   });
 
-  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 
-  function toggleFavorite(id: number) {
+  function toggleFavorite(id: string) {
     setFavoriteIds((current) =>
       current.includes(id)
         ? current.filter((favoriteId) => favoriteId !== id)

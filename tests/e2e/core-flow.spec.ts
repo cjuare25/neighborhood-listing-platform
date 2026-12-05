@@ -28,14 +28,14 @@ test("user can browse the featured property and save it as a favorite", async ({
   ).toBeVisible();
 
   const addFavoriteButton = page.getByRole("button", {
-    name: "Add 125 Maple Street to favorites",
+    name: "Add 125 Fictional Maple Street to favorites",
   });
 
   await addFavoriteButton.click();
 
   await expect(
     page.getByRole("button", {
-      name: "Remove 125 Maple Street from favorites",
+      name: "Remove 125 Fictional Maple Street from favorites",
     }),
   ).toBeVisible();
 
@@ -43,7 +43,7 @@ test("user can browse the featured property and save it as a favorite", async ({
 
   await expect(
     page.getByRole("link", {
-      name: /Visit sponsor: Down to Earth Coffee\. Sponsored Partner/,
+      name: /Visit sponsor: Fictional Maple Coffee\. Sponsored Partner/,
     }),
   ).toHaveAttribute("rel", /sponsored/);
 });
@@ -58,27 +58,27 @@ test("filters preserve favorites and describe results and empty states", async (
   const listings = page.getByRole("list", { name: "Property listings" });
   const status = page.getByRole("status");
 
-  await expect(listings.getByRole("article")).toHaveCount(3);
+  await expect(listings.getByRole("article")).toHaveCount(5);
 
   await page
-    .getByRole("button", { name: "Add 125 Maple Street to favorites" })
+    .getByRole("button", { name: "Add 125 Fictional Maple Street to favorites" })
     .click();
 
   await city.selectOption("Pasadena, CA");
 
   // Changing a selection alone must not submit the form.
-  await expect(listings.getByRole("article")).toHaveCount(3);
+  await expect(listings.getByRole("article")).toHaveCount(5);
 
   await search.click();
-  await expect(listings.getByRole("article")).toHaveCount(1);
-  await expect(listings).toContainText("240 Oak Avenue");
+  await expect(listings.getByRole("article")).toHaveCount(2);
+  await expect(listings).toContainText("240 Fictional Oak Avenue");
   await expect(status).toContainText("Pasadena, CA");
 
-  // A different search with the same count must update the status text.
+  // A different search must update both the results and status text.
   await city.selectOption("Long Beach, CA");
   await search.click();
   await expect(listings.getByRole("article")).toHaveCount(1);
-  await expect(listings).toContainText("380 Cedar Lane");
+  await expect(listings).toContainText("380 Fictional Cedar Lane");
   await expect(status).toContainText("Long Beach, CA");
 
   await city.selectOption("Pasadena, CA");
@@ -91,20 +91,20 @@ test("filters preserve favorites and describe results and empty states", async (
   await city.selectOption("");
   await bedrooms.selectOption("0");
   await search.click();
-  await expect(listings.getByRole("article")).toHaveCount(3);
+  await expect(listings.getByRole("article")).toHaveCount(5);
 
   const mapleFavorite = page.getByRole("button", {
-    name: "Remove 125 Maple Street from favorites",
+    name: "Remove 125 Fictional Maple Street from favorites",
   });
   await expect(mapleFavorite).toHaveAttribute("aria-pressed", "true");
 
   await page
-    .getByRole("button", { name: "Add 240 Oak Avenue to favorites" })
+    .getByRole("button", { name: "Add 240 Fictional Oak Avenue to favorites" })
     .click();
   await expect(mapleFavorite).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", {
-      name: "Remove 240 Oak Avenue from favorites",
+      name: "Remove 240 Fictional Oak Avenue from favorites",
     }),
   ).toHaveAttribute("aria-pressed", "true");
 });
@@ -142,5 +142,5 @@ test("invalid bedroom input shows an associated error and focuses the field", as
   await expect(bedrooms).not.toHaveAttribute("aria-invalid", "true");
 
   await page.getByRole("button", { name: "Search properties" }).click();
-  await expect(page.getByRole("status")).toContainText("3 properties found");
+  await expect(page.getByRole("status")).toContainText("4 properties found");
 });

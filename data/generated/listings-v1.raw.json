@@ -1,0 +1,148 @@
+
+{
+"synthetic": true,
+"as_of_date": "2026-12-03",
+"properties": [
+{
+"property_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c01",
+"address": {
+"street": "125 Fictional Maple Street",
+"city": "Los Angeles",
+"state": "CA",
+"country": "US"
+},
+"price": 725000,
+"bedrooms": 3,
+"bathrooms": 2,
+"square_feet": 1450,
+"amenities": [
+"parking",
+"yard"
+],
+"zip_code": "90001",
+"local_sponsors": [
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d01",
+"distance_miles": 1.2,
+"impressions": 0
+}
+]
+},
+{
+"property_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c02",
+"address": {
+"street": "240 Fictional Oak Avenue",
+"city": "Pasadena",
+"state": "CA",
+"country": "US"
+},
+"price": 650000,
+"bedrooms": 2,
+"bathrooms": 1,
+"square_feet": 1100,
+"amenities": [
+"air_conditioning",
+"balcony"
+],
+"zip_code": "91101",
+"local_sponsors": [
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d02",
+"distance_miles": 0.5,
+"impressions": 0
+}
+]
+},
+{
+"property_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c03",
+"address": {
+"street": "380 Fictional Cedar Lane",
+"city": "Long Beach",
+"state": "CA",
+"country": "US"
+},
+"price": 890000,
+"bedrooms": 4,
+"bathrooms": 3,
+"square_feet": 2100,
+"amenities": [
+"parking",
+"in_unit_laundry",
+"yard"
+],
+"zip_code": "90802",
+"local_sponsors": []
+},
+{
+"property_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c04",
+"address": {
+"street": "410 Fictional Willow Court",
+"city": "Los Angeles",
+"state": "CA",
+"country": "US"
+},
+"price": 420000,
+"bedrooms": 0,
+"bathrooms": 1,
+"square_feet": 550,
+"amenities": [
+"air_conditioning"
+],
+"zip_code": "90001",
+"local_sponsors": [
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d01",
+"distance_miles": 0.8,
+"impressions": 0
+}
+]
+},
+{
+"property_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c05",
+"address": {
+"street": "525 Fictional Birch Way",
+"city": "Pasadena",
+"state": "CA",
+"country": "US"
+},
+"price": 780000,
+"bedrooms": 3,
+"bathrooms": 2.5,
+"square_feet": 1650,
+"amenities": [
+"parking",
+"balcony"
+],
+"zip_code": "91101",
+"local_sponsors": [
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d02",
+"distance_miles": 1.0,
+"impressions": 0
+}
+]
+}
+],
+"sponsors": [
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d01",
+"name": "Fictional Maple Coffee",
+"tier": "GOLD",
+"status": "APPROVED",
+"destination_url": "https://example.com/maple-coffee",
+"zip_code": "90001",
+"start_date": "2026-01-01",
+"end_date": "2026-12-31"
+},
+{
+"sponsor_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d02",
+"name": "Fictional Oak Books",
+"tier": "SILVER",
+"status": "APPROVED",
+"destination_url": "https://example.com/oak-books",
+"zip_code": "91101",
+"start_date": "2026-01-01",
+"end_date": "2026-12-31"
+}
+]
+}

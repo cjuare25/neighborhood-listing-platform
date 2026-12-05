@@ -1,18 +1,8 @@
 import Image from "next/image";
 
 import ListingExplorer from "@/components/ListingExplorer";
-import { sampleProperties } from "@/data/properties";
+import { listingData } from "@/data/properties";
 import SponsorBanner from "@/components/SponsorBanner";
-
-const featuredSponsor = {
-  id: 1,
-  name: "Down to Earth Coffee",
-  tier: "GOLD" as const,
-  destinationUrl: "https://example.com/down-to-earth-coffee",
-  bannerUrl: "/assets/business-partner.jpg",
-  bannerAlt: "Down to Earth Coffee storefront with large windows and outdoor seating.",
-  status: "APPROVED" as const,
-};
 
 export default function Home() {
   return (
@@ -101,7 +91,13 @@ export default function Home() {
             Featured properties
           </h2>
 
-          <ListingExplorer properties={sampleProperties} />
+          {listingData.success ? (
+            <ListingExplorer properties={listingData.properties} />
+          ) : (
+            <p role="status" className="rounded-lg bg-white p-5 text-slate-700">
+              Listings are temporarily unavailable. Please try again later.
+            </p>
+          )}
         </section>
 
         <section
@@ -115,7 +111,13 @@ export default function Home() {
             Neighborhood partner
           </h2>
 
-          <SponsorBanner sponsor={featuredSponsor} />
+          {listingData.success && listingData.featuredSponsor ? (
+            <SponsorBanner sponsor={listingData.featuredSponsor} />
+          ) : (
+            <p className="text-slate-700">
+              No neighborhood partner is available.
+            </p>
+          )}
         </section>
       </div>
     </main>

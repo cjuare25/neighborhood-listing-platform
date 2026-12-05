@@ -159,3 +159,36 @@ then supplied, and Gemini returned its critique.
 See [Lab 2 verification](lab2-verification.md) for actual test results,
 audit limitations, troubleshooting, and pending classmate review.
 No secrets or private environment values were supplied to either AI.
+
+## Lab 3 — JSON Schema and structured listing data
+
+Request: help complete the supplied Lab 3 rubric step by step,
+starting by inspecting existing Week 2 code.
+
+ChatGPT assisted with entity separation, a strict Zod contract,
+JSON Schema export, runtime/business validation, invalid fixtures,
+TypeScript inference, and validated UI integration.
+
+Gemini independently critiqued normalization and business rules.
+Its original response and the accepted, rejected, and deferred
+suggestions are preserved in docs/ai-reviews/.
+
+Generation prompts are preserved in docs/prompts/.
+Two original synthetic responses are preserved in data/generated/.
+Both passed validation with five properties and no issues.
+The second prompt clarified rules; no failed model output is claimed.
+
+Verification: 30 unit tests, 3 core-flow browser tests, 1 accessibility
+test, lint, build, and whitespace checks passed locally.
+See docs/lab3-verification.md for scope and troubleshooting.
+
+The final native generation used Gemini 4 Hydrogen with Structured
+outputs enabled. See docs/evidence/lab3/experiment.md for the actual
+settings, const-key compatibility error, configuration-layer fix,
+command-paste correction, preserved iterations, and screenshot.
+
+Versions 3 and 4 also passed local validation without data repair.
+The earlier independent critique's exact model remains unrecorded.
+
+This entry is included in the Lab 3 implementation/evidence commit;
+identify that commit through Git history.

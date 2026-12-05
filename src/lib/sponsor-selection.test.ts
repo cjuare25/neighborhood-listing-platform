@@ -12,7 +12,7 @@ const activeDates = {
 
 const sponsors: SponsorCandidate[] = [
   {
-    id: 1,
+    id: "00000000-0000-4000-8000-000000000001",
     name: "Sponsor A",
     tier: "SILVER",
     distanceMiles: 0.4,
@@ -23,7 +23,7 @@ const sponsors: SponsorCandidate[] = [
     destinationUrl: "https://sponsor-a.example.com",
   },
   {
-    id: 2,
+    id: "00000000-0000-4000-8000-000000000002",
     name: "Sponsor B",
     tier: "GOLD",
     distanceMiles: 1.2,
@@ -34,7 +34,7 @@ const sponsors: SponsorCandidate[] = [
     destinationUrl: "https://sponsor-b.example.com",
   },
   {
-    id: 3,
+    id: "00000000-0000-4000-8000-000000000003",
     name: "Sponsor C",
     tier: "GOLD",
     distanceMiles: 0.8,
@@ -45,7 +45,7 @@ const sponsors: SponsorCandidate[] = [
     destinationUrl: "https://sponsor-c.example.com",
   },
   {
-    id: 4,
+    id: "00000000-0000-4000-8000-000000000004",
     name: "Sponsor D",
     tier: "PLATINUM",
     distanceMiles: 0.2,
