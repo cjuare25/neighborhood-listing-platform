@@ -1,11 +1,16 @@
 // Shared compile-time contracts.
 // Validate form values and external data at runtime before trusting them.
 
-export type SponsorTier = "SILVER" | "GOLD" | "PLATINUM";
-export type SponsorStatus = "PENDING" | "APPROVED" | "REJECTED";
+import type {
+  PropertyRecord,
+  SponsorRecord,
+} from "@/lib/contracts/listing-catalog";
+
+export type SponsorTier = SponsorRecord["tier"];
+export type SponsorStatus = SponsorRecord["status"];
 
 export interface Property {
-  id: number;
+  id: PropertyRecord["property_id"];
   address: string;
   city: string;
   /** Formatted display price, not a numeric value for calculations. */
@@ -21,7 +26,7 @@ export interface Property {
 }
 
 export interface Sponsor {
-  id: number;
+  id: SponsorRecord["sponsor_id"];
   name: string;
   tier: SponsorTier;
   destinationUrl: string;

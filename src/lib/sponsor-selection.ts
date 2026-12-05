@@ -1,8 +1,9 @@
-export type SponsorTier = "SILVER" | "GOLD" | "PLATINUM";
-export type SponsorStatus = "PENDING" | "APPROVED" | "REJECTED";
+import type { SponsorTier, SponsorStatus } from "@/types";
+export type { SponsorTier, SponsorStatus } from "@/types";
+
 
 export type SponsorCandidate = {
-  id: number;
+  id: string;
   name: string;
   tier: SponsorTier;
   distanceMiles: number;
@@ -60,7 +61,7 @@ export function selectSponsorForProperty(
     }
 
     // 4. Stable final tie-breaker
-    return left.id - right.id;
+    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
   });
 
   // Safe fallback: render no sponsor if no candidate qualifies.

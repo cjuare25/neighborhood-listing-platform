@@ -1,0 +1,42 @@
+{
+  "synthetic": true,
+  "as_of_date": "2026-12-03",
+  "properties": [
+    {
+      "address": {
+        "street": "125 Fictional Maple Street",
+        "city": "Los Angeles",
+        "state": "CA",
+        "country": "US"
+      },
+      "price": 725000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "square_feet": 1450,
+      "amenities": [
+        "parking",
+        "yard"
+      ],
+      "zip_code": "90001",
+      "local_sponsors": [
+        {
+          "sponsor_id": "b3100000-0000-4000-8000-000000000001",
+          "distance_miles": 1.2,
+          "impressions": 0
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "sponsor_id": "b3100000-0000-4000-8000-000000000001",
+      "name": "Fictional Maple Coffee",
+      "tier": "GOLD",
+      "status": "APPROVED",
+      "destination_url": "https://example.com/maple-coffee",
+      "zip_code": "90001",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31"
+    }
+  ]
+}
