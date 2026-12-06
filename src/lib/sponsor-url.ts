@@ -100,3 +100,21 @@ export function validateSponsorDestinationUrl(
     },
   };
 }
+
+/**
+ * Classifies documentation placeholders, not business legitimacy.
+ * Callers must still validate the URL before rendering a link.
+ */
+export function isPlaceholderSponsorDestination(value: string): boolean {
+  try {
+    const hostname = new URL(value).hostname
+      .toLowerCase()
+      .replace(/\.$/, "");
+
+    return ["example.com", "example.net", "example.org"].some(
+      (domain) => hostname === domain || hostname.endsWith(`.${domain}`),
+    );
+  } catch {
+    return false;
+  }
+}
