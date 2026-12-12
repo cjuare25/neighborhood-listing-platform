@@ -1,0 +1,20 @@
+{
+  "validation": "passed",
+  "scope": "Local file structure, CRM consistency, and sample arithmetic",
+  "prospect_count": 100,
+  "audience_counts": {
+    "Realtor": 50,
+    "Sponsor": 50
+  },
+  "unique_ids": 100,
+  "unique_names": 100,
+  "not_contacted": 100,
+  "published_email_present": 40,
+  "missing_email": 60,
+  "all_rows_have_source_urls": true,
+  "all_rows_have_qualification_notes": true,
+  "synthetic_calculations_correct": true,
+  "live_contact_delivery_tested": false,
+  "five_active_listings_verified": false,
+  "outreach_sent": false
+}
