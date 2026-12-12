@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,21 +12,47 @@ export default function PropertyCard({
   onToggleFavorite,
 }: PropertyCardProps) {
   const headingId = `property-title-${property.id}`;
+  const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null);
 
   return (
     <article
       aria-labelledby={headingId}
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md"
     >
-      <div className="relative">
-        <Image
-          src={property.imageUrl}
-          alt={property.imageAlt}
-          width={1280}
-          height={853}
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="aspect-[3/2] w-full object-cover"
-        />
+      <div className="relative aspect-video w-full overflow-hidden bg-slate-200">
+        {failedImageUrl === property.imageUrl ? (
+          <div
+            role="img"
+            aria-label={`Property photo unavailable. ${property.imageAlt}`}
+            className="relative flex h-full w-full items-center justify-center"
+          >
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              viewBox="0 0 800 450"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              <rect width="800" height="450" fill="#e2e8f0" />
+            </svg>
+            <span
+              aria-hidden="true"
+              className="relative px-4 text-center font-semibold text-slate-700"
+            >
+              Property Photo Unavailable
+            </span>
+          </div>
+        ) : (
+          <Image
+            src={property.imageUrl}
+            alt={property.imageAlt}
+            width={1280}
+            height={720}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="h-full w-full object-cover"
+            onError={() => setFailedImageUrl(property.imageUrl)}
+          />
+        )}
 
         <button
           type="button"
