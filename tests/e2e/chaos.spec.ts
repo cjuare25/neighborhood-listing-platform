@@ -91,3 +91,68 @@ test("broken property photos preserve layout, facts, and favorites", async ({
   ).toBeGreaterThan(0);
   await expect(fallback).toHaveCount(0);
 });
+
+test("listing outage preserves controls and supports keyboard retry", async ({
+  page,
+}) => {
+  let unavailable = true;
+  const crashes: string[] = [];
+  page.on("pageerror", (error) => crashes.push(error.message));
+
+  await page.route("**/api/properties", async (route) => {
+    if (unavailable) {
+      await route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: JSON.stringify({ error: "Controlled outage" }),
+      });
+      return;
+    }
+    await route.continue();
+  });
+
+  await page.goto("/");
+
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "Service Temporarily Unavailable",
+  );
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Neighborhood Property Listings",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "City", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("combobox", { name: "Minimum bedrooms" }),
+  ).toBeVisible();
+
+  await page.evaluate(() => {
+    document.documentElement.dataset.chaosRecovery = "same-document";
+  });
+
+  const retry = page.getByRole("button", { name: "Retry Connection" });
+
+  for (let step = 0; step < 20; step += 1) {
+    await page.keyboard.press("Tab");
+    if (await retry.evaluate((button) => button === document.activeElement)) {
+      break;
+    }
+  }
+
+  await expect(retry).toBeFocused();
+  unavailable = false;
+  await page.keyboard.press("Enter");
+
+  await expect(
+    page.getByRole("list", { name: "Property listings" }).getByRole("article"),
+  ).toHaveCount(3);
+  await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-chaos-recovery",
+    "same-document",
+  );
+  expect(crashes).toEqual([]);
+});

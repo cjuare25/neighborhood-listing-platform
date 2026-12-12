@@ -1,0 +1,36 @@
+name: neighborhood-chaos
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: chaos
+      POSTGRES_PASSWORD: local-chaos-only
+      POSTGRES_DB: neighborhood_chaos
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - chaos-db:/var/lib/postgresql/data
+      - ./labs/chaos/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chaos -d neighborhood_chaos"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:56379:6379"
+    volumes:
+      - chaos-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  chaos-db:
+  chaos-redis:
