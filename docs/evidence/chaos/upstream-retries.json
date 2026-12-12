@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "scope": "Controlled local HTTP 500 fixture; real BullMQ, Redis, and PostgreSQL.",
+  "live_mls_tested": false,
+  "queue": "chaos-mls-23ad6090-e2a4-4236-9c02-3e0b780a2d4f",
+  "job_id": "1",
+  "final_state": "failed",
+  "attempts_made": 3,
+  "failed_reason": "Upstream HTTP 500",
+  "retry_delays_ms": [
+    2007,
+    4028
+  ],
+  "failed_job_retained": true,
+  "listings_before": {
+    "count": 3,
+    "sha256": "673dd93f2d03945b100baae2b782afc02d97bcec182ead228f699128a1888d27"
+  },
+  "listings_after": {
+    "count": 3,
+    "sha256": "673dd93f2d03945b100baae2b782afc02d97bcec182ead228f699128a1888d27"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-12T10:26:51.987Z",
+      "status": 500
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-12T10:26:54.072Z",
+      "status": 500
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-12T10:26:58.103Z",
+      "status": 500
+    }
+  ]
+}
