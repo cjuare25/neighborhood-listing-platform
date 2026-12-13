@@ -1,0 +1,20 @@
+{
+  "tested_at_utc": "2026-12-13T09:40:12.535Z",
+  "scope": "Docker-based desktop audit of the local production-mode stack",
+  "browser_build": "159.0.8154.59",
+  "lighthouse_version": "13.8.0",
+  "axe_cli_version": "4.14.1",
+  "rendered_properties_before_audits": 3,
+  "rendered_sponsor_before_audits": true,
+  "lighthouse_exit_code": 0,
+  "axe_exit_code": 0,
+  "lighthouse_scores": {
+    "performance": 0.97,
+    "accessibility": 1,
+    "best-practices": 0.78,
+    "seo": 1
+  },
+  "axe_violation_count": 0,
+  "axe_violations": [],
+  "passed": true
+}

@@ -1,0 +1,26 @@
+
+Running 22 tests using 1 worker
+
+[1/22] [chromium] › tests/e2e/accessibility.spec.ts:4:1 › home page has no serious or critical WCAG violations
+[2/22] [chromium] › tests/e2e/chaos.spec.ts:3:1 › broken property photos preserve layout, facts, and favorites
+[3/22] [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry
+[4/22] [chromium] › tests/e2e/core-flow.spec.ts:3:1 › user can browse the featured property and save it as a favorite
+[5/22] [chromium] › tests/e2e/core-flow.spec.ts:63:1 › filters preserve favorites and describe results and empty states
+[6/22] [chromium] › tests/e2e/core-flow.spec.ts:125:1 › invalid bedroom input shows an associated error and focuses the field
+[7/22] [chromium] › tests/e2e/favorites-persistence.spec.ts:7:1 › saving and removing favorites survive page reloads
+[8/22] [chromium] › tests/e2e/favorites-persistence.spec.ts:28:1 › favorite changes synchronize between tabs
+[9/22] [chromium] › tests/e2e/favorites-persistence.spec.ts:51:1 › malformed stored favorites do not crash browsing
+[10/22] [chromium] › tests/e2e/favorites-persistence.spec.ts:68:3 › favorites remain usable when storage read is blocked
+[11/22] [chromium] › tests/e2e/favorites-persistence.spec.ts:68:3 › favorites remain usable when storage write is blocked
+[12/22] [chromium] › tests/e2e/live-status.spec.ts:3:1 › result status stays mounted while a search is pending
+[13/22] [chromium] › tests/e2e/live-status.spec.ts:50:1 › reaching the favorites limit updates an existing live region
+[14/22] [chromium] › tests/e2e/search-integration.spec.ts:3:1 › a search link restores controls and requests server-filtered results
+[15/22] [chromium] › tests/e2e/search-integration.spec.ts:23:1 › search history restores results and preserves favorite state
+[16/22] [chromium] › tests/e2e/search-integration.spec.ts:52:1 › rapid filter changes produce one debounced search request
+[17/22] [chromium] › tests/e2e/search-integration.spec.ts:80:1 › empty server results retain all city choices
+[18/22] [chromium] › tests/e2e/search-integration.spec.ts:90:1 › an invalid search link can be cleared without reloading
+[19/22] [chromium] › tests/e2e/sponsors.spec.ts:14:1 › sponsor content comes from the API and retains demo disclosure
+[20/22] [chromium] › tests/e2e/sponsors.spec.ts:31:1 › empty sponsor results show an understandable empty state
+[21/22] [chromium] › tests/e2e/sponsors.spec.ts:43:1 › failed sponsor loading supports keyboard retry without a page reload
+[22/22] [chromium] › tests/e2e/sponsors.spec.ts:92:1 › unsafe sponsor API data is rejected before rendering a link
+  22 passed (21.2s)

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "is-on-https",
+    "title": "Does not use HTTPS",
+    "score": 0
+  },
+  {
+    "id": "redirects-http",
+    "title": "Does not redirect HTTP traffic to HTTPS",
+    "score": 0
+  }
+]

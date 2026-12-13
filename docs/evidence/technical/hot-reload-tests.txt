@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/development/hot-reload.spec.ts:6:1 › source edits refresh the UI without losing page or favorite state
+  1 passed (6.5s)

@@ -39,13 +39,26 @@ test("user can browse the featured property and save it as a favorite", async ({
     }),
   ).toBeVisible();
 
-  await expect(page.getByText("Sponsored Partner")).toBeVisible();
+  const sponsor = page.getByRole("complementary", {
+    name: "Down to Earth Coffee",
+    exact: true,
+  });
 
+  await expect(sponsor).toBeVisible();
   await expect(
-    page.getByRole("link", {
-      name: /Visit sponsor: Down to Earth Coffee\. Sponsored Partner/,
+    sponsor.getByText("Demonstration sponsor", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    sponsor.getByText("Demo sponsor — business website unavailable.", {
+      exact: true,
     }),
-  ).toHaveAttribute("rel", /sponsored/);
+  ).toBeVisible();
+
+  // Regression for #14: the demonstration must not offer a dead-end visit.
+  await expect(sponsor.getByRole("link")).toHaveCount(0);
+  await expect(
+    page.locator('a[href="https://example.com/down-to-earth-coffee"]'),
+  ).toHaveCount(0);
 });
 test("filters preserve favorites and describe results and empty states", async ({
   page,
