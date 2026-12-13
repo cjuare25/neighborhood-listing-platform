@@ -1,0 +1,36 @@
+{
+  "tested_at_utc": "2026-12-13T03:58:52.874682+00:00",
+  "scope": "Isolated Docker application and persistent volumes",
+  "passed": true,
+  "properties_before": 3,
+  "properties_after": 3,
+  "sponsors_before": 1,
+  "sponsors_after": 1,
+  "catalog_unchanged_after_restart": true,
+  "checks": [
+    {
+      "check": "Readiness confirms a PostgreSQL connection",
+      "passed": true
+    },
+    {
+      "check": "Database-backed property and demonstration sponsor records load",
+      "passed": true
+    },
+    {
+      "check": "Readiness reports 503 when PostgreSQL is stopped",
+      "passed": true
+    },
+    {
+      "check": "Liveness remains separate from database readiness",
+      "passed": true
+    },
+    {
+      "check": "Database readiness recovers after restart",
+      "passed": true
+    },
+    {
+      "check": "Property and sponsor records survive container removal and restart",
+      "passed": true
+    }
+  ]
+}

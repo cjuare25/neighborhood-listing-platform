@@ -113,3 +113,10 @@ ChatGPT assisted with code, debugging, test preparation, and documentation.
 ## Security & Production Hardening Audit
 
 See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, reproduction steps, and limitations.
+
+## Technical Implementation assignment
+
+- [Implementation report](TECHNICAL_IMPLEMENTATION.md)
+- [ChatGPT and Gemini review](docs/technical/AI_REVIEW.md)
+- [Production browser results](docs/evidence/technical/production-browser-tests.txt)
+- [Docker audit results](docs/evidence/technical/audits/summary.json)

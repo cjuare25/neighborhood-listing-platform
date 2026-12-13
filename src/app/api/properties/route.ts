@@ -37,7 +37,7 @@ export async function GET(request: Request) {
         error: "Invalid query parameters.",
         details: "minPrice must be an integer from 0 to 100000000. "
           + "propertyType must be all, single-family, condo, or townhouse. "
-          + "Unknown and repeated parameters are not accepted.",
+          + "city is limited to 100 characters; minBedrooms must be 0 through 4. Unknown and repeated parameters are not accepted.",
       },
       { status: 400, headers },
     );
@@ -51,7 +51,9 @@ export async function GET(request: Request) {
         && (
           filters.propertyType === "all"
           || filters.propertyType === "single-family"
-        );
+        )
+        && (filters.city === "" || property.city === filters.city)
+        && property.bedrooms >= filters.minBedrooms;
     }).slice(0, 50);
 
     return Response.json({ properties }, { headers });
@@ -64,9 +66,11 @@ export async function GET(request: Request) {
        FROM properties
        WHERE price >= $1
          AND ($2::text = 'all' OR property_type = $2::text)
+         AND ($3::text = '' OR city = $3::text)
+         AND bedrooms >= $4
        ORDER BY id
        LIMIT 50`,
-      [filters.minPrice, filters.propertyType],
+      [filters.minPrice, filters.propertyType, filters.city, filters.minBedrooms],
     );
 
     const properties: Property[] = result.rows.map((row) => ({

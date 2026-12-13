@@ -1,57 +1,66 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { z } from "zod";
-
 import ListingExplorer from "@/components/ListingExplorer";
-import type { Property } from "@/types";
+import { sampleFilterOptions } from "@/data/filters";
+import {
+  filtersResponseSchema,
+  propertiesResponseSchema,
+} from "@/lib/contracts/catalog";
+import {
+  clearedListingSearchUrl,
+  listingSearchUrl,
+  propertyRequestUrl,
+  readListingSearch,
+} from "@/lib/search-url";
+import type { Property, SearchFilterValues } from "@/types";
 
-const propertySchema = z.object({
-  id: z.number().int().positive(),
-  address: z.string().min(1),
-  city: z.string().min(1),
-  price: z.string().min(1),
-  bedrooms: z.number().int().nonnegative(),
-  bathrooms: z.number().nonnegative(),
-  imageUrl: z.string().startsWith("/").refine(
-    (value) => !value.startsWith("//"),
-    "Expected a local image path.",
-  ),
-  imageAlt: z.string().min(1),
-  detailUrl: z.string().optional(),
-  agentPhone: z.string().optional(),
-}).strict();
-
-const responseSchema = z.object({
-  properties: z.array(propertySchema).max(100),
-}).strict();
+async function requestJson(url: string, signal: AbortSignal): Promise<unknown> {
+  const response = await fetch(url, { cache: "no-store", signal });
+  if (!response.ok) throw new Error("Catalog request failed.");
+  return response.json();
+}
 
 export default function ListingsLoader() {
   const [properties, setProperties] = useState<Property[]>([]);
+  const [filters, setFilters] = useState(() => readListingSearch(""));
+  const [options, setOptions] = useState(sampleFilterOptions);
+  const [searchKey, setSearchKey] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
 
-  const load = useCallback((signal: AbortSignal) => {
-    const deadline = AbortSignal.timeout(8000);
-    const requestSignal = AbortSignal.any([signal, deadline]);
+  const load = useCallback((search: string, signal: AbortSignal) => {
+    const requestSignal = AbortSignal.any([
+      signal, AbortSignal.timeout(8000),
+    ]);
 
-    void fetch("/api/properties", {
-      cache: "no-store",
-      signal: requestSignal,
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error("Listings request failed.");
-        }
+    void Promise.resolve()
+      .then(() => {
+        if (signal.aborted) return null;
+        setIsLoading(true);
+        setError(null);
 
-        return responseSchema.parse(await response.json());
+        const parsed = readListingSearch(search);
+        setFilters(parsed);
+        setSearchKey(search);
+
+        return Promise.all([
+          requestJson(propertyRequestUrl(search), requestSignal),
+          requestJson("/api/filters", requestSignal),
+        ]);
       })
       .then((result) => {
-        if (!signal.aborted) {
-          setProperties(result.properties);
-          setError(null);
-        }
+        if (!result || signal.aborted) return;
+
+        const listings = propertiesResponseSchema.parse(result[0]);
+        const configuration = filtersResponseSchema.parse(result[1]);
+        setProperties(listings.properties);
+        setOptions((current) =>
+          JSON.stringify(current) === JSON.stringify(configuration.filters)
+            ? current
+            : configuration.filters,
+        );
       })
       .catch(() => {
         if (!signal.aborted) {
@@ -61,27 +70,46 @@ export default function ListingsLoader() {
         }
       })
       .finally(() => {
-        if (!signal.aborted) {
-          setIsLoading(false);
-        }
+        if (!signal.aborted) setIsLoading(false);
       });
   }, []);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    controllerRef.current = controller;
-    void load(controller.signal);
-
-    return () => controllerRef.current?.abort();
-  }, [load]);
-
-  function retry() {
+  const startRequest = useCallback((search: string) => {
     controllerRef.current?.abort();
     const controller = new AbortController();
     controllerRef.current = controller;
-    setIsLoading(true);
-    setError(null);
-    void load(controller.signal);
+    load(search, controller.signal);
+  }, [load]);
+
+  useEffect(() => {
+    startRequest(window.location.search);
+
+    function onHistoryChange() {
+      startRequest(window.location.search);
+    }
+
+    window.addEventListener("popstate", onHistoryChange);
+    return () => {
+      window.removeEventListener("popstate", onHistoryChange);
+      controllerRef.current?.abort();
+    };
+  }, [startRequest]);
+
+  function navigate(url: string) {
+    const current = window.location.pathname
+      + window.location.search + window.location.hash;
+
+    if (url !== current) window.history.pushState(null, "", url);
+    startRequest(window.location.search);
+  }
+
+  function search(next: SearchFilterValues) {
+    try {
+      navigate(listingSearchUrl(window.location.href, next));
+    } catch {
+      setError("Search link contains invalid filters. Clear the filters and try again.");
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -91,25 +119,45 @@ export default function ListingsLoader() {
       </p>
 
       {error && (
-        <div
-          role="alert"
-          className="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900"
-        >
+        <div role="alert" className="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">
           <h3 className="font-bold">Service Temporarily Unavailable</h3>
           <p className="mt-2">{error}</p>
-          <button
-            type="button"
-            onClick={retry}
-            className="mt-3 rounded-md bg-red-800 px-4 py-3 font-semibold text-white hover:bg-red-900 focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            Retry Connection
-          </button>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => startRequest(window.location.search)}
+              className="rounded-md bg-red-800 px-4 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Retry Connection
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate(clearedListingSearchUrl(window.location.href))}
+              className="rounded-md border border-red-800 bg-white px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Clear search filters
+            </button>
+          </div>
         </div>
+      )}
+
+      {(filters.minPrice > 0 || filters.propertyType !== "all") && (
+        <p className="mb-3 text-slate-700">
+          Additional URL filters: minimum price{" "}
+          {filters.minPrice.toLocaleString("en-US", {
+            style: "currency", currency: "USD", maximumFractionDigits: 0,
+          })}; property type {filters.propertyType}.
+        </p>
       )}
 
       <ListingExplorer
         properties={properties}
         resultsAvailable={!isLoading && !error}
+        filters={filters}
+        cities={options.cities}
+        bedroomOptions={options.minBedrooms}
+        onSearch={search}
+        searchKey={searchKey}
       />
     </div>
   );

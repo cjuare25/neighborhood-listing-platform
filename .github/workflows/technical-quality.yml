@@ -1,0 +1,110 @@
+name: Technical Implementation Quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: technical-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  technical-quality:
+    name: Tests, Docker, Lighthouse and axe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Prepare evidence directory
+        run: mkdir -p docs/evidence/technical/ci/audits
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --json > docs/evidence/technical/ci/npm-audit.json
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit and component tests
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee docs/evidence/technical/ci/unit-tests.txt
+
+      - name: Type-check
+        run: |
+          npx next typegen
+          npx tsc --noEmit
+
+      - name: Generate isolated credentials
+        run: python3 scripts/security/create-env.py
+
+      - name: Build production-mode stack
+        run: |
+          docker compose --env-file .env.security.local -f docker-compose.prod.yml config --quiet
+          docker compose --env-file .env.security.local -f docker-compose.prod.yml up --build -d --wait --wait-timeout 240
+
+      - name: Verify database recovery and persistence
+        run: |
+          python3 scripts/technical/verify-foundations.py
+          cp docs/evidence/technical/foundations.json docs/evidence/technical/ci/foundations.json
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        shell: bash
+        env:
+          CI: "true"
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:8080
+        run: |
+          set -o pipefail
+          npx playwright test --config=playwright.security.config.ts 2>&1 | tee docs/evidence/technical/ci/browser-tests.txt
+
+      - name: Build audit image
+        run: docker build -f Dockerfile.audit -t neighborhood-technical-audit .
+
+      - name: Docker Lighthouse and axe audits
+        shell: bash
+        run: |
+          set -o pipefail
+          docker run --rm --user "$(id -u):$(id -g)" --network neighborhood-security_edge --mount "type=bind,source=$PWD/docs/evidence/technical/ci/audits,target=/reports" neighborhood-technical-audit 2>&1 | tee docs/evidence/technical/ci/audit-run.txt
+
+      - name: Collect application diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          if test -f .env.security.local; then
+            docker compose --env-file .env.security.local -f docker-compose.prod.yml ps > docs/evidence/technical/ci/container-status.txt
+            docker compose --env-file .env.security.local -f docker-compose.prod.yml logs --no-color --tail=100 api client > docs/evidence/technical/ci/application-logs.txt
+          fi
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: technical-quality-${{ github.run_id }}
+          path: docs/evidence/technical/ci/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Clean up temporary environment
+        if: always()
+        shell: bash
+        run: |
+          if test -f .env.security.local; then
+            docker compose --env-file .env.security.local -f docker-compose.prod.yml down
+            rm -f .env.security.local
+          fi

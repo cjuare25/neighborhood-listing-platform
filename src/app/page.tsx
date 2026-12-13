@@ -1,17 +1,7 @@
 import Image from "next/image";
 
 import ListingsLoader from "@/components/ListingsLoader";
-import SponsorBanner from "@/components/SponsorBanner";
-
-const featuredSponsor = {
-  id: 1,
-  name: "Down to Earth Coffee",
-  tier: "GOLD" as const,
-  destinationUrl: "https://example.com/down-to-earth-coffee",
-  bannerUrl: "/assets/business-partner.jpg",
-  bannerAlt: "Down to Earth Coffee storefront with large windows and outdoor seating.",
-  status: "APPROVED" as const,
-};
+import SponsorLoader from "@/components/SponsorLoader";
 
 export default function Home() {
   return (
@@ -114,7 +104,7 @@ export default function Home() {
             Neighborhood partner
           </h2>
 
-          <SponsorBanner sponsor={featuredSponsor} />
+          <SponsorLoader />
         </section>
       </div>
     </main>

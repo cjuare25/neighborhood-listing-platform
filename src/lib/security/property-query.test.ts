@@ -6,6 +6,8 @@ describe("property query validation", () => {
     expect(parsePropertyQuery(new URLSearchParams())).toEqual({
       minPrice: 0,
       propertyType: "all",
+      city: "",
+      minBedrooms: 0,
     });
   });
 
@@ -16,6 +18,8 @@ describe("property query validation", () => {
     }))).toEqual({
       minPrice: 100000000,
       propertyType: "condo",
+      city: "",
+      minBedrooms: 0,
     });
   });
 

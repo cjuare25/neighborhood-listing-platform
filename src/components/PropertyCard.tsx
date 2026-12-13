@@ -17,7 +17,7 @@ export default function PropertyCard({
   return (
     <article
       aria-labelledby={headingId}
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md"
+      className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-slate-200">
         {failedImageUrl === property.imageUrl ? (
@@ -61,7 +61,7 @@ export default function PropertyCard({
           aria-label={`${isFavorite ? "Remove" : "Add"} ${property.address} ${
             isFavorite ? "from" : "to"
           } favorites`}
-          className="absolute right-3 top-3 rounded-full bg-white px-3 py-2 text-xl text-slate-900 shadow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="absolute right-3 top-3 z-10 rounded-full bg-white px-3 py-2 text-xl text-slate-900 shadow focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           <span aria-hidden="true">{isFavorite ? "♥" : "♡"}</span>
         </button>
@@ -76,7 +76,14 @@ export default function PropertyCard({
             id={headingId}
             className="mt-2 text-2xl font-bold text-slate-900"
           >
-            {property.address}
+            {property.detailUrl ? (
+              <Link
+                href={property.detailUrl}
+                className="after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-blue-600"
+              >
+                {property.address}
+              </Link>
+            ) : property.address}
           </h3>
           <p className="mt-1 text-slate-700">{property.city}</p>
           <p className="mt-3 text-xl font-bold text-slate-900">
@@ -94,7 +101,7 @@ export default function PropertyCard({
             {property.detailUrl && (
               <Link
                 href={property.detailUrl}
-                className="rounded-lg bg-blue-700 px-4 py-3 text-center font-semibold text-white hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="relative z-10 rounded-lg bg-blue-700 px-4 py-3 text-center font-semibold text-white hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 View details for {property.address}
               </Link>
@@ -103,7 +110,7 @@ export default function PropertyCard({
             {property.agentPhone && (
               <a
                 href={`tel:${property.agentPhone}`}
-                className="rounded-lg border border-blue-700 px-4 py-3 text-center font-semibold text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="relative z-10 rounded-lg border border-blue-700 px-4 py-3 text-center font-semibold text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Call the agent for {property.address}
               </a>

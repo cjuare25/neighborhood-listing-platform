@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useFavorites } from "@/lib/favorites-store";
 import PropertyCard from "@/components/PropertyCard";
 import SearchFilters from "@/components/SearchFilters";
 import type { Property, SearchFilterValues } from "@/types";
@@ -8,44 +8,64 @@ import type { Property, SearchFilterValues } from "@/types";
 interface ListingExplorerProps {
   properties: readonly Property[];
   resultsAvailable?: boolean;
+  filters: SearchFilterValues;
+  cities: readonly string[];
+  bedroomOptions: readonly number[];
+  onSearch: (filters: SearchFilterValues) => void;
+  searchKey: string;
 }
 
 export default function ListingExplorer({
   properties,
   resultsAvailable = true,
+  filters,
+  cities,
+  bedroomOptions,
+  onSearch,
+  searchKey,
 }: ListingExplorerProps) {
-  const [filters, setFilters] = useState<SearchFilterValues>({
-    city: "",
-    minBedrooms: 0,
-  });
+  const { favoriteIds, persistent, limitReached, toggleFavorite } = useFavorites();
 
-  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
-
-  function toggleFavorite(id: number) {
-    setFavoriteIds((current) =>
-      current.includes(id)
-        ? current.filter((favoriteId) => favoriteId !== id)
-        : [...current, id],
-    );
-  }
-
-  const cities = [...new Set(properties.map((property) => property.city))].sort();
-
-  const matchingProperties = properties.filter(
-    (property) =>
-      (filters.city === "" || property.city === filters.city) &&
-      property.bedrooms >= filters.minBedrooms,
-  );
+  const matchingProperties = properties;
 
   return (
     <div>
+      {!persistent && (
+        <p aria-live="polite" className="mb-4 text-slate-700">
+          Favorites work for this page session only because browser storage is unavailable.
+        </p>
+      )}
+      <p
+        aria-live="polite"
+        aria-atomic="true"
+        className="mb-4 text-slate-700"
+      >
+        {limitReached
+          ? "You have reached the limit of 1,000 saved properties."
+          : ""}
+      </p>
+
       <p className="mb-5 text-slate-700">
         Demonstration listings share an illustrative property photograph.
       </p>
 
-      <SearchFilters cities={cities} onSearch={setFilters} />
+      <SearchFilters
+        cities={cities}
+        bedroomOptions={bedroomOptions}
+        onSearch={onSearch}
+        initialFilters={filters}
+        syncKey={searchKey}
+      />
 
-      <p role="status" hidden={!resultsAvailable} className="mb-4 font-medium text-slate-900">
+      <p
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="mb-4 font-medium text-slate-900"
+      >
+        {resultsAvailable ? (
+          <>
+
         {matchingProperties.length}{" "}
         {matchingProperties.length === 1 ? "property" : "properties"} found.
         {" "}City: {filters.city || "All cities"}.
@@ -54,6 +74,8 @@ export default function ListingExplorer({
           : `${filters.minBedrooms}+`}.
         {matchingProperties.length === 0 &&
           " Try another city or a lower minimum bedroom count."}
+          </>
+        ) : null}
       </p>
 
       {!resultsAvailable ? null : matchingProperties.length > 0 ? (

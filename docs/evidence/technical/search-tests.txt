@@ -1,0 +1,9 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [chromium] › tests/e2e/search-integration.spec.ts:3:1 › a search link restores controls and requests server-filtered results
+[2/5] [chromium] › tests/e2e/search-integration.spec.ts:23:1 › search history restores results and preserves favorite state
+[3/5] [chromium] › tests/e2e/search-integration.spec.ts:52:1 › rapid filter changes produce one debounced search request
+[4/5] [chromium] › tests/e2e/search-integration.spec.ts:80:1 › empty server results retain all city choices
+[5/5] [chromium] › tests/e2e/search-integration.spec.ts:90:1 › an invalid search link can be cleared without reloading
+  5 passed (10.8s)

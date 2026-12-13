@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/development/hot-reload.spec.ts:6:1 › source edits refresh the UI without losing page or favorite state
+  1) [chromium] › tests/development/hot-reload.spec.ts:6:1 › source edits refresh the UI without losing page or favorite state
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('article')
+    Expected: 3
+    Received: 0
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('article') with timeout 30000ms
+      - waiting for getByRole('article')
+        63 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      30 |
+      31 |   await page.goto("/");
+    > 32 |   await expect(page.getByRole("article")).toHaveCount(3);
+         |                                           ^
+      33 |
+      34 |   await page.getByRole("button", {
+      35 |     name: "Add 125 Maple Street to favorites",
+        at /workspaces/neighborhood-listing-platform/tests/development/hot-reload.spec.ts:32:43
+
+    Error Context: test-results/hot-reload-source-edits-re-24141-sing-page-or-favorite-state-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hot-reload-source-edits-re-24141-sing-page-or-favorite-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hot-reload-source-edits-re-24141-sing-page-or-favorite-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [chromium] › tests/development/hot-reload.spec.ts:6:1 › source edits refresh the UI without losing page or favorite state

@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › tests/e2e/live-status.spec.ts:3:1 › result status stays mounted while a search is pending
+[2/2] [chromium] › tests/e2e/live-status.spec.ts:50:1 › reaching the favorites limit updates an existing live region
+  2 passed (9.8s)
