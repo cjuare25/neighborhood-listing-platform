@@ -1,0 +1,116 @@
+
+Running 6 tests using 1 worker
+··××F
+::error file=tests/e2e/chaos.spec.ts,title=[chromium] › tests/e2e/chaos.spec.ts%3A95%3A1 › listing outage preserves controls and supports keyboard retry,line=116,col=41::  1) [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry %0A    Error: expect(locator).toContainText(expected) failed%0A%0A    Locator: getByRole('alert')%0A    Expected substring: "Service Temporarily Unavailable"%0A    Error: strict mode violation: getByRole('alert') resolved to 2 elements:%0A        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')%0A        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')%0A%0A    Call log:%0A      - Expect "toContainText" getByRole('alert') with timeout 5000ms%0A      - waiting for getByRole('alert')%0A        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>%0A        - unexpected value ""%0A%0A%0A      114 |   await page.goto("/");%0A      115 |%0A    > 116 |   await expect(page.getByRole("alert")).toContainText(%0A          |                                         ^%0A      117 |     "Service Temporarily Unavailable",%0A      118 |   );%0A      119 |   await expect(%0A        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+::error file=tests/e2e/chaos.spec.ts,title=[chromium] › tests/e2e/chaos.spec.ts%3A95%3A1 › listing outage preserves controls and supports keyboard retry,line=116,col=41::  1) [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry %0A%0A    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────%0A    Error: expect(locator).toContainText(expected) failed%0A%0A    Locator: getByRole('alert')%0A    Expected substring: "Service Temporarily Unavailable"%0A    Error: strict mode violation: getByRole('alert') resolved to 2 elements:%0A        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')%0A        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')%0A%0A    Call log:%0A      - Expect "toContainText" getByRole('alert') with timeout 5000ms%0A      - waiting for getByRole('alert')%0A%0A%0A      114 |   await page.goto("/");%0A      115 |%0A    > 116 |   await expect(page.getByRole("alert")).toContainText(%0A          |                                         ^%0A      117 |     "Service Temporarily Unavailable",%0A      118 |   );%0A      119 |   await expect(%0A        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+::error file=tests/e2e/chaos.spec.ts,title=[chromium] › tests/e2e/chaos.spec.ts%3A95%3A1 › listing outage preserves controls and supports keyboard retry,line=116,col=41::  1) [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry %0A%0A    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────%0A    Error: expect(locator).toContainText(expected) failed%0A%0A    Locator: getByRole('alert')%0A    Expected substring: "Service Temporarily Unavailable"%0A    Error: strict mode violation: getByRole('alert') resolved to 2 elements:%0A        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')%0A        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')%0A%0A    Call log:%0A      - Expect "toContainText" getByRole('alert') with timeout 5000ms%0A      - waiting for getByRole('alert')%0A%0A%0A      114 |   await page.goto("/");%0A      115 |%0A    > 116 |   await expect(page.getByRole("alert")).toContainText(%0A          |                                         ^%0A      117 |     "Service Temporarily Unavailable",%0A      118 |   );%0A      119 |   await expect(%0A        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+···
+
+  1) [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Service Temporarily Unavailable"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+        - locator resolved to <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div>
+        - unexpected value ""
+
+
+      114 |   await page.goto("/");
+      115 |
+    > 116 |   await expect(page.getByRole("alert")).toContainText(
+          |                                         ^
+      117 |     "Service Temporarily Unavailable",
+      118 |   );
+      119 |   await expect(
+        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+
+    Error Context: test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Service Temporarily Unavailable"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      114 |   await page.goto("/");
+      115 |
+    > 116 |   await expect(page.getByRole("alert")).toContainText(
+          |                                         ^
+      117 |     "Service Temporarily Unavailable",
+      118 |   );
+      119 |   await expect(
+        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+
+    Error Context: test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry1/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry1/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry1/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Service Temporarily Unavailable"
+    Error: strict mode violation: getByRole('alert') resolved to 2 elements:
+        1) <div role="alert" class="mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">…</div> aka getByText('Service Temporarily UnavailableUnable to load property listings right now.')
+        2) <div role="alert" aria-live="assertive" id="__next-route-announcer__"></div> aka locator('[id="__next-route-announcer__"]')
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      114 |   await page.goto("/");
+      115 |
+    > 116 |   await expect(page.getByRole("alert")).toContainText(
+          |                                         ^
+      117 |     "Service Temporarily Unavailable",
+      118 |   );
+      119 |   await expect(
+        at /workspaces/neighborhood-listing-platform/tests/e2e/chaos.spec.ts:116:41
+
+    Error Context: test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry2/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry2/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/chaos-listing-outage-prese-2be72-and-supports-keyboard-retry-chromium-retry2/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry
+  5 passed (13.4s)
+::notice title=🎭 Playwright Run Summary::  1 failed%0A    [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry %0A  5 passed (13.4s)

@@ -1,7 +1,6 @@
 import Image from "next/image";
 
-import ListingExplorer from "@/components/ListingExplorer";
-import { sampleProperties } from "@/data/properties";
+import ListingsLoader from "@/components/ListingsLoader";
 import SponsorBanner from "@/components/SponsorBanner";
 
 const featuredSponsor = {
@@ -101,7 +100,7 @@ export default function Home() {
             Featured properties
           </h2>
 
-          <ListingExplorer properties={sampleProperties} />
+          <ListingsLoader />
         </section>
 
         <section

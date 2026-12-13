@@ -1,0 +1,10 @@
+
+Running 6 tests using 1 worker
+
+[1/6] [chromium] › tests/e2e/accessibility.spec.ts:4:1 › home page has no serious or critical WCAG violations
+[2/6] [chromium] › tests/e2e/chaos.spec.ts:3:1 › broken property photos preserve layout, facts, and favorites
+[3/6] [chromium] › tests/e2e/chaos.spec.ts:95:1 › listing outage preserves controls and supports keyboard retry
+[4/6] [chromium] › tests/e2e/core-flow.spec.ts:3:1 › user can browse the featured property and save it as a favorite
+[5/6] [chromium] › tests/e2e/core-flow.spec.ts:63:1 › filters preserve favorites and describe results and empty states
+[6/6] [chromium] › tests/e2e/core-flow.spec.ts:125:1 › invalid bedroom input shows an associated error and focuses the field
+  6 passed (9.3s)

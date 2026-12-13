@@ -7,10 +7,12 @@ import type { Property, SearchFilterValues } from "@/types";
 
 interface ListingExplorerProps {
   properties: readonly Property[];
+  resultsAvailable?: boolean;
 }
 
 export default function ListingExplorer({
   properties,
+  resultsAvailable = true,
 }: ListingExplorerProps) {
   const [filters, setFilters] = useState<SearchFilterValues>({
     city: "",
@@ -43,7 +45,7 @@ export default function ListingExplorer({
 
       <SearchFilters cities={cities} onSearch={setFilters} />
 
-      <p role="status" className="mb-4 font-medium text-slate-900">
+      <p role="status" hidden={!resultsAvailable} className="mb-4 font-medium text-slate-900">
         {matchingProperties.length}{" "}
         {matchingProperties.length === 1 ? "property" : "properties"} found.
         {" "}City: {filters.city || "All cities"}.
@@ -54,7 +56,7 @@ export default function ListingExplorer({
           " Try another city or a lower minimum bedroom count."}
       </p>
 
-      {matchingProperties.length > 0 ? (
+      {!resultsAvailable ? null : matchingProperties.length > 0 ? (
         <ul
           aria-label="Property listings"
           className="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3"
