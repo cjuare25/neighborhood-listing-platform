@@ -1,6 +1,9 @@
+import { enforcePublicRateLimit } from "@/lib/security/rate-limit";
+import { checkApiOrigin } from "@/lib/security/cors";
 import { sampleProperties } from "@/data/properties";
 import { getChaosDatabase } from "@/lib/chaos/database";
 import type { Property } from "@/types";
+import { parsePropertyQuery } from "@/lib/security/property-query";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,23 +19,55 @@ interface PropertyRow {
   image_alt: string;
 }
 
-const headers = { "Cache-Control": "no-store" };
 
-export async function GET() {
-  // Normal deployments retain the existing demonstration data.
-  // Only the explicit lab setting activates the isolated local database.
+export async function GET(request: Request) {
+  const { headers, response } = checkApiOrigin(request);
+  if (response) return response;
+
+  const limited = await enforcePublicRateLimit(request, headers);
+  if (limited) return limited;
+
+  let filters: ReturnType<typeof parsePropertyQuery>;
+
+  try {
+    filters = parsePropertyQuery(new URL(request.url).searchParams);
+  } catch {
+    return Response.json(
+      {
+        error: "Invalid query parameters.",
+        details: "minPrice must be an integer from 0 to 100000000. "
+          + "propertyType must be all, single-family, condo, or townhouse. "
+          + "Unknown and repeated parameters are not accepted.",
+      },
+      { status: 400, headers },
+    );
+  }
+
   if (process.env.CHAOS_DATABASE_ENABLED !== "true") {
-    return Response.json({ properties: sampleProperties }, { headers });
+    // All three fictional sample homes are single-family properties.
+    const properties = sampleProperties.filter((property) => {
+      const numericPrice = Number(property.price.replace(/[$,]/g, ""));
+      return numericPrice >= filters.minPrice
+        && (
+          filters.propertyType === "all"
+          || filters.propertyType === "single-family"
+        );
+    }).slice(0, 50);
+
+    return Response.json({ properties }, { headers });
   }
 
   try {
-    const result = await getChaosDatabase().query<PropertyRow>(`
-      SELECT id, address, city, price, bedrooms, bathrooms,
-             image_url, image_alt
-      FROM properties
-      ORDER BY id
-      LIMIT 100
-    `);
+    const result = await getChaosDatabase().query<PropertyRow>(
+      `SELECT id, address, city, price, bedrooms, bathrooms,
+              image_url, image_alt
+       FROM properties
+       WHERE price >= $1
+         AND ($2::text = 'all' OR property_type = $2::text)
+       ORDER BY id
+       LIMIT 50`,
+      [filters.minPrice, filters.propertyType],
+    );
 
     const properties: Property[] = result.rows.map((row) => ({
       id: row.id,
@@ -58,4 +93,9 @@ export async function GET() {
       { status: 500, headers },
     );
   }
+}
+
+export function OPTIONS(request: Request) {
+  const { headers, response } = checkApiOrigin(request);
+  return response ?? new Response(null, { status: 204, headers });
 }

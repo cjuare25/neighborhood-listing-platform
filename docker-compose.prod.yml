@@ -1,0 +1,114 @@
+name: neighborhood-security
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Generate the security environment first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Missing database password}
+      POSTGRES_DB: ${POSTGRES_DB:?Missing database name}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Missing reader password}
+    volumes:
+      - security-db:/var/lib/postgresql/data
+      - ./labs/chaos/init.sql:/docker-entrypoint-initdb.d/001-properties.sql:ro
+      - ./labs/security/property-types.sql:/docker-entrypoint-initdb.d/002-property-types.sql:ro
+      - ./labs/security/init-reader.sh:/docker-entrypoint-initdb.d/003-reader.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    user: redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Missing Redis password}
+    command:
+      - sh
+      - -c
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
+    volumes:
+      - security-redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 256m
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.security
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      CHAOS_DATABASE_ENABLED: "true"
+      SECURITY_HARDENING_ENABLED: "true"
+      TRUST_PROXY: "true"
+      DATABASE_URL: ${DATABASE_URL:?Missing reader database URL}
+      SECURITY_REDIS_URL: ${SECURITY_REDIS_URL:?Missing Redis URL}
+      FRONTEND_URL: ${FRONTEND_URL:?Missing approved frontend origin}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /app/.next/cache:rw,noexec,nosuid,uid=1000,gid=1000,size=128m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    networks: [app, data]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 128
+    mem_limit: 768m
+
+  client:
+    build:
+      context: .
+      dockerfile: labs/security/nginx.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [edge, app]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    pids_limit: 64
+    mem_limit: 128m
+
+volumes:
+  security-db:
+  security-redis:
+
+networks:
+  edge:
+  app:
+    internal: true
+  data:
+    internal: true

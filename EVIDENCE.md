@@ -109,3 +109,7 @@ ChatGPT assisted with code, debugging, test preparation, and documentation.
 - [Screenshot 2026-12-12 at 1.38.16 AM.png](docs/evidence/chaos/Screenshot%202026-12-12%20at%201.38.16%20AM.png)
 - [Screenshot 2026-12-12 at 1.38.54 AM.png](docs/evidence/chaos/Screenshot%202026-12-12%20at%201.38.54%20AM.png)
 - [Screenshot 2026-12-12 at 1.58.38 AM.png](docs/evidence/chaos/Screenshot%202026-12-12%20at%201.58.38%20AM.png)
+
+## Security & Production Hardening Audit
+
+See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, reproduction steps, and limitations.
