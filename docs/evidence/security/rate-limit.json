@@ -1,0 +1,23 @@
+{
+  "tested_at_utc": "2026-12-13T00:47:42.789247+00:00",
+  "scope": "Local hardened Docker stack with Redis rate limiting",
+  "passed": true,
+  "configured_limit": 100,
+  "window_seconds": 900,
+  "baseline_status": 200,
+  "remaining_after_baseline": 83,
+  "requests_in_burst": 105,
+  "status_counts": {
+    "200": 83,
+    "429": 22
+  },
+  "last_five_statuses": [
+    429,
+    429,
+    429,
+    429,
+    429
+  ],
+  "retry_after_seconds": 670,
+  "rotating_forwarded_headers_did_not_bypass_limit": true
+}

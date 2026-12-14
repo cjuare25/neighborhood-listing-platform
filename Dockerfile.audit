@@ -1,0 +1,15 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+RUN npx playwright install-deps chromium \
+    && apt-get install -y --no-install-recommends unzip ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+COPY scripts/technical/install-audit-browser.mjs ./scripts/technical/
+RUN node scripts/technical/install-audit-browser.mjs
+COPY scripts/technical/run-audits.mjs ./scripts/technical/
+ENV XDG_CONFIG_HOME=/tmp/audit-config
+ENV XDG_CACHE_HOME=/tmp/audit-cache
+USER node
+ENTRYPOINT ["node", "scripts/technical/run-audits.mjs"]

@@ -1,0 +1,7 @@
+NAME                             IMAGE                                                                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+neighborhood-security-api-1      [Docker image digest omitted]   "docker-entrypoint.s…"   api       20 minutes ago   Up 20 minutes (healthy)   3000/tcp
+neighborhood-security-client-1   neighborhood-security-client                                              "nginx -g 'daemon of…"   client    4 minutes ago    Up 4 minutes (healthy)    127.0.0.1:8080->8080/tcp
+neighborhood-security-db-1       postgres:17-alpine                                                        "docker-entrypoint.s…"   db        20 minutes ago   Up 20 minutes (healthy)   5432/tcp
+neighborhood-security-redis-1    redis:7-alpine                                                            "docker-entrypoint.s…"   redis     20 minutes ago   Up 20 minutes (healthy)   6379/tcp
+node
+nginx

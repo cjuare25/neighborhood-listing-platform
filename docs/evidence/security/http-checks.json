@@ -1,0 +1,67 @@
+{
+  "tested_at_utc": "2026-12-13T00:43:53.233358+00:00",
+  "scope": "Local hardened Docker stack on loopback port 8080",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Database-backed listings",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Valid minimum-price filter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Property-type filter",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Negative price rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Unsupported type rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Duplicate filter rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "SQL-shaped input rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Unapproved origin rejected",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "check": "Approved origin accepted",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Approved preflight accepted",
+      "status": 204,
+      "passed": true
+    },
+    {
+      "check": "Unsupported preflight rejected",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "check": "Oversized request body rejected",
+      "status": 413,
+      "passed": true
+    }
+  ]
+}

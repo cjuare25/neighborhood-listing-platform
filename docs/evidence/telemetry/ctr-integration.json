@@ -1,0 +1,49 @@
+{
+  "tested_at_utc": "2026-12-14T00:46:11.532520+00:00",
+  "data_type": "SYNTHETIC AUDIT FIXTURES \u2014 NOT BUSINESS PERFORMANCE",
+  "scope": "Actual HTTP route and isolated PostgreSQL database",
+  "passed": true,
+  "checks": [
+    "Missing authorization is rejected",
+    "Incorrect authorization is rejected",
+    "Unapproved browser origin is rejected",
+    "Repeated sponsor parameters are rejected",
+    "Application account can read telemetry but cannot insert it",
+    "A retried event ID is stored only once",
+    "Distinct clicked-impression CTR is 50.00%, despite repeated clicks",
+    "Eligible impressions with no eligible clicks return 0.00%",
+    "Test, bot, and analytics-disallowed records are excluded",
+    "Start boundary is included; end and pre-impression clicks are excluded",
+    "Other sponsors do not contaminate the result",
+    "No eligible impressions produces no rate rather than a false 0%",
+    "Temporary synthetic fixtures were removed"
+  ],
+  "synthetic_result": {
+    "metric": "sponsor_clicked_impression_rate",
+    "data_scope": "isolated_audit_database",
+    "access_scope": "audit_administrator",
+    "window": {
+      "start_inclusive": "2026-01-01T00:00:00.000Z",
+      "end_exclusive": "2026-01-02T00:00:00.000Z",
+      "timezone": "UTC"
+    },
+    "sponsor_id": 2000000001,
+    "neighborhoods": [
+      {
+        "neighborhood_key": "audit-fixture:Pasadena-A",
+        "impressions": 2,
+        "clicked_impressions": 1,
+        "ctr_percent": "50.00"
+      },
+      {
+        "neighborhood_key": "audit-fixture:Pasadena-B",
+        "impressions": 2,
+        "clicked_impressions": 0,
+        "ctr_percent": "0.00"
+      }
+    ],
+    "empty_result_means": "No eligible impressions; CTR is undefined."
+  },
+  "fixtures_removed": true,
+  "credential_values_recorded": false
+}

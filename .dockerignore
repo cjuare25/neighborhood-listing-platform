@@ -1,0 +1,13 @@
+node_modules
+.next
+.git
+.env*
+**/.env*
+docs
+coverage
+playwright-report
+test-results
+*.pem
+*.key
+npm-debug.log*
+.lab5-private/

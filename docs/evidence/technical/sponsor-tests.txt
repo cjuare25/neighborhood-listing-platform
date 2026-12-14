@@ -1,0 +1,8 @@
+
+Running 4 tests using 1 worker
+
+[1/4] [chromium] › tests/e2e/sponsors.spec.ts:13:1 › sponsor content comes from the API and retains demo disclosure
+[2/4] [chromium] › tests/e2e/sponsors.spec.ts:30:1 › empty sponsor results show an understandable empty state
+[3/4] [chromium] › tests/e2e/sponsors.spec.ts:42:1 › failed sponsor loading supports keyboard retry without a page reload
+[4/4] [chromium] › tests/e2e/sponsors.spec.ts:89:1 › unsafe sponsor API data is rejected before rendering a link
+  4 passed (8.3s)

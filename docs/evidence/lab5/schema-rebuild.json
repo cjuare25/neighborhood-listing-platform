@@ -1,0 +1,17 @@
+{
+  "tested_at_utc": "2026-12-14T01:58:20.446326+00:00",
+  "scope": "Clean rebuild of the isolated local Supabase Lab 5 project",
+  "passed": true,
+  "rls_tables": {
+    "profiles": true,
+    "sponsors": true,
+    "inquiries": true,
+    "properties": true,
+    "property_sponsors": true
+  },
+  "migration_applied": true,
+  "client_can_update_status": false,
+  "service_role_bypasses_rls": true,
+  "client_can_transfer_ownership": false,
+  "client_can_assign_profile_role": false
+}

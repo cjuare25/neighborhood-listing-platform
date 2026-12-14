@@ -1,0 +1,130 @@
+{
+  "tested_at_utc": "2026-12-14T07:49:02.309535+00:00",
+  "scope": "Next.js routes backed by local Supabase and fictional users",
+  "passed": true,
+  "check_count": 24,
+  "checks": [
+    {
+      "check": "Public GET returns approved listings",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Caller cannot expand selected columns",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Unapproved origin is rejected",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "check": "Anonymous cannot create a listing",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "Public-profile user cannot create a listing",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "check": "Client cannot assign an owner",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Client cannot create an approved listing",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Invalid numeric input is rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Malformed JSON is rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Wrong content type is rejected",
+      "status": 415,
+      "passed": true
+    },
+    {
+      "check": "Oversized body is rejected",
+      "status": 413,
+      "passed": true
+    },
+    {
+      "check": "Owner creates a server-owned draft",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "check": "Owner edits permitted draft content",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Forbidden owner edit: b_draft",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "check": "Forbidden owner edit: a_approved",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "check": "Forbidden owner edit: a_pending",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "check": "Owner cannot elevate status",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Owner cannot transfer ownership",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Empty patch is rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Invalid UUID is rejected",
+      "status": 400,
+      "passed": true
+    },
+    {
+      "check": "Anonymous cannot patch",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "Verified administrator can approve through server authorization",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Owner cannot edit after administrative approval",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "check": "Approved persisted record appears in public GET",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "fixture_cleanup_completed": true,
+  "responses_checked_for_credentials": true
+}

@@ -43,3 +43,13 @@ next-env.d.ts
 # Playwright test artifacts
 playwright-report/
 test-results/
+
+# Track only the credential-free configuration template.
+!/.env.example
+
+# Local Supabase output may contain credentials.
+/.lab5-private/
+
+# Python helper bytecode
+__pycache__/
+*.py[cod]
