@@ -1,0 +1,17 @@
+HTTP/1.1 400 Bad Request
+Server: nginx
+Date: Sun, 13 Dec 2026 01:00:03 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+cache-control: no-store
+x-ratelimit-limit: 100
+x-ratelimit-remaining: 99
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'
+
+{"error":"Invalid query parameters.","details":"minPrice must be an integer from 0 to 100000000. propertyType must be all, single-family, condo, or townhouse. Unknown and repeated parameters are not accepted."}

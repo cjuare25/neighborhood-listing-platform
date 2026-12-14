@@ -1,0 +1,86 @@
+name: neighborhood-development
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Generate development credentials first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Missing database password}
+      POSTGRES_DB: ${POSTGRES_DB:?Missing database name}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Missing reader password}
+    volumes:
+      - development-db:/var/lib/postgresql/data
+      - ./labs/chaos/init.sql:/docker-entrypoint-initdb.d/001-properties.sql:ro
+      - ./labs/security/property-types.sql:/docker-entrypoint-initdb.d/002-property-types.sql:ro
+      - ./labs/security/init-reader.sh:/docker-entrypoint-initdb.d/003-reader.sh:ro
+      - ./labs/technical/catalog.sql:/docker-entrypoint-initdb.d/004-catalog.sql:ro
+      - ./labs/technical/filters.sql:/docker-entrypoint-initdb.d/005-filters.sql:ro
+      - ./labs/telemetry/schema.sql:/docker-entrypoint-initdb.d/006-telemetry.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+    mem_limit: 512m
+
+  redis:
+    image: redis:7-alpine
+    user: redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Missing Redis password}
+    command:
+      - sh
+      - -c
+      - 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"'
+    volumes:
+      - development-redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [data]
+    mem_limit: 256m
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      NODE_ENV: development
+      CHAOS_DATABASE_ENABLED: "true"
+      SECURITY_HARDENING_ENABLED: "true"
+      TRUST_PROXY: "false"
+      DATABASE_URL: ${DATABASE_URL:?Missing development database URL}
+      SECURITY_REDIS_URL: ${SECURITY_REDIS_URL:?Missing development Redis URL}
+      FRONTEND_URL: ${FRONTEND_URL:?Missing development origin}
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - development-next:/app/.next
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    networks: [frontend, data]
+    mem_limit: 1536m
+
+volumes:
+  development-db:
+  development-redis:
+  development-next:
+
+networks:
+  frontend:
+  data:
+    internal: true

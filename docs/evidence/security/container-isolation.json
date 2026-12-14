@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Local hardened Docker stack",
+  "services": {
+    "api": {
+      "healthy": true,
+      "configured_user": "node",
+      "read_only_root_filesystem": true,
+      "publishes_host_port": false
+    },
+    "client": {
+      "healthy": true,
+      "configured_user": "nginx",
+      "read_only_root_filesystem": true,
+      "publishes_host_port": true
+    },
+    "db": {
+      "healthy": true,
+      "configured_user": "",
+      "read_only_root_filesystem": false,
+      "publishes_host_port": false
+    },
+    "redis": {
+      "healthy": true,
+      "configured_user": "redis",
+      "read_only_root_filesystem": false,
+      "publishes_host_port": false
+    }
+  },
+  "credential_file_mode": "0600",
+  "credential_file_ignored": true,
+  "credential_file_tracked": false,
+  "credential_file_absent_from_app_container": true
+}

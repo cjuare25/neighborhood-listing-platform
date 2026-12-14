@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Isolated hardened Docker database",
+  "account": "security_reader",
+  "can_select": true,
+  "can_insert": false,
+  "can_update": false,
+  "can_delete": false,
+  "attempted_write_denied": true,
+  "rows_before": 3,
+  "rows_after": 3
+}

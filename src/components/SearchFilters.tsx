@@ -1,15 +1,23 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { SearchFiltersProps } from "@/types";
+import { parsePropertyQuery } from "@/lib/security/property-query";
+
+const DEFAULT_BEDROOM_OPTIONS = [0, 1, 2, 3, 4] as const;
 
 export default function SearchFilters({
   cities,
   onSearch,
   initialFilters,
+  syncKey,
+  bedroomOptions = DEFAULT_BEDROOM_OPTIONS,
 }: SearchFiltersProps) {
   const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const timerRef = useRef<number | null>(null);
+
   const cityRef = useRef<HTMLSelectElement>(null);
   const bedroomsRef = useRef<HTMLSelectElement>(null);
   const [error, setError] = useState<{
@@ -20,7 +28,6 @@ export default function SearchFilters({
   const cityId = `${id}-city`;
   const bedroomsId = `${id}-bedrooms`;
   const errorId = `${id}-error`;
-  const bedroomOptions = [0, 1, 2, 3, 4];
   const initialCity = cities.includes(initialFilters?.city ?? "")
     ? initialFilters?.city
     : "";
@@ -30,11 +37,53 @@ export default function SearchFilters({
     ? initialFilters?.minBedrooms ?? 0
     : 0;
 
+  useEffect(() => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (cityRef.current) {
+      cityRef.current.value = initialFilters?.city ?? "";
+    }
+    if (bedroomsRef.current) {
+      bedroomsRef.current.value = String(initialFilters?.minBedrooms ?? 0);
+    }
+  }, [initialFilters?.city, initialFilters?.minBedrooms, syncKey, cities, bedroomOptions]);
+
+  useEffect(() => () => {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+  }, []);
+
+  function scheduleSearch() {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+
+    timerRef.current = window.setTimeout(() => {
+      if (!formRef.current) return;
+      const data = new FormData(formRef.current);
+      const city = data.get("city");
+      const bedrooms = data.get("minBedrooms");
+
+      if (
+        typeof city !== "string"
+        || typeof bedrooms !== "string"
+        || (city !== "" && !cities.includes(city))
+      ) return;
+
+      try {
+        const parsed = parsePropertyQuery(new URLSearchParams({
+          city,
+          minBedrooms: bedrooms,
+        }));
+        onSearch({ city: parsed.city, minBedrooms: parsed.minBedrooms });
+      } catch {
+        // Explicit submission displays validation errors and focuses the field.
+      }
+    }, 350);
+  }
+
   const controlClass =
     "mt-2 w-full rounded-lg border border-slate-500 bg-white px-3 py-3 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     const data = new FormData(event.currentTarget);
     const city = data.get("city");
     const bedrooms = data.get("minBedrooms");
@@ -71,6 +120,7 @@ export default function SearchFilters({
 
   return (
     <form
+      ref={formRef}
       aria-label="Search properties"
       onSubmit={handleSubmit}
       className="mb-6 rounded-xl border border-slate-300 bg-white p-5"
@@ -98,12 +148,18 @@ export default function SearchFilters({
               defaultValue={initialCity}
               onChange={() => {
                 if (error?.field === "city") setError(null);
+                scheduleSearch();
               }}
               aria-invalid={error?.field === "city" || undefined}
               aria-describedby={error?.field === "city" ? errorId : undefined}
               className={controlClass}
             >
               <option value="">All cities</option>
+              {initialFilters?.city && !cities.includes(initialFilters.city) && (
+                <option value={initialFilters.city}>
+                  {initialFilters.city} (unavailable city)
+                </option>
+              )}
               {cities.map((city) => (
                 <option key={city} value={city}>
                   {city}
@@ -123,6 +179,7 @@ export default function SearchFilters({
               defaultValue={initialBedrooms}
               onChange={() => {
                 if (error?.field === "minBedrooms") setError(null);
+                scheduleSearch();
               }}
               aria-invalid={error?.field === "minBedrooms" || undefined}
               aria-describedby={

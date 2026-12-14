@@ -1,34 +1,16 @@
-// Shared compile-time contracts.
-// Validate form values and external data at runtime before trusting them.
+// Compile-time types are inferred from shared runtime contracts.
+import type { z } from "zod";
+import type {
+  propertySchema,
+  sponsorSchema,
+  sponsorStatusSchema,
+  sponsorTierSchema,
+} from "@/lib/contracts/catalog";
 
-export type SponsorTier = "SILVER" | "GOLD" | "PLATINUM";
-export type SponsorStatus = "PENDING" | "APPROVED" | "REJECTED";
-
-export interface Property {
-  id: number;
-  address: string;
-  city: string;
-  /** Formatted display price, not a numeric value for calculations. */
-  price: string;
-  bedrooms: number;
-  bathrooms: number;
-  imageUrl: string;
-  imageAlt: string;
-  /** Omit when no working detail page exists. */
-  detailUrl?: string;
-  /** Omit when no verified contact number exists. */
-  agentPhone?: string;
-}
-
-export interface Sponsor {
-  id: number;
-  name: string;
-  tier: SponsorTier;
-  destinationUrl: string;
-  bannerUrl: string;
-  bannerAlt: string;
-  status: SponsorStatus;
-}
+export type Property = z.infer<typeof propertySchema>;
+export type Sponsor = z.infer<typeof sponsorSchema>;
+export type SponsorTier = z.infer<typeof sponsorTierSchema>;
+export type SponsorStatus = z.infer<typeof sponsorStatusSchema>;
 
 export interface PropertyCardProps {
   property: Property;
@@ -52,4 +34,6 @@ export interface SearchFiltersProps {
   onSearch: (filters: SearchFilterValues) => void;
   /** Initial values only; subsequent changes do not reset the form. */
   initialFilters?: Partial<SearchFilterValues>;
+  syncKey?: string;
+  bedroomOptions?: readonly number[];
 }
