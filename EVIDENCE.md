@@ -120,3 +120,9 @@ See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, 
 - [ChatGPT and Gemini review](docs/technical/AI_REVIEW.md)
 - [Production browser results](docs/evidence/technical/production-browser-tests.txt)
 - [Docker audit results](docs/evidence/technical/audits/summary.json)
+
+## Telemetry Pipeline and Decision-Support Metrics Audit
+
+- [Five-metric specification and executable SQL](TELEMETRY_METRICS_AUDIT.md)
+- [Synthetic PostgreSQL and HTTP verification](docs/evidence/telemetry/ctr-integration.json)
+- [Unit and route tests](docs/evidence/telemetry/unit-tests.txt)

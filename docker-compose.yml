@@ -15,6 +15,7 @@ services:
       - ./labs/security/init-reader.sh:/docker-entrypoint-initdb.d/003-reader.sh:ro
       - ./labs/technical/catalog.sql:/docker-entrypoint-initdb.d/004-catalog.sql:ro
       - ./labs/technical/filters.sql:/docker-entrypoint-initdb.d/005-filters.sql:ro
+      - ./labs/telemetry/schema.sql:/docker-entrypoint-initdb.d/006-telemetry.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
