@@ -1,0 +1,11 @@
+
+Running 7 tests using 1 worker
+
+[1/7] [chromium] › tests/lab5/listings.spec.ts:5:1 › approved fictional listings load from the actual API
+[2/7] [chromium] › tests/lab5/listings.spec.ts:26:1 › loading is announced while the response is pending
+[3/7] [chromium] › tests/lab5/listings.spec.ts:50:1 › empty results have an understandable state
+[4/7] [chromium] › tests/lab5/listings.spec.ts:62:1 › keyboard retry preserves focus and the document
+[5/7] [chromium] › tests/lab5/listings.spec.ts:92:1 › invalid API data is rejected before rendering
+[6/7] [chromium] › tests/lab5/listings.spec.ts:102:1 › page passes the selected automated accessibility checks
+[7/7] [chromium] › tests/lab5/listings.spec.ts:116:1 › listings reflow at 375 pixels without horizontal overflow
+  7 passed (9.8s)

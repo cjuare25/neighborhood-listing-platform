@@ -126,3 +126,12 @@ See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, 
 - [Five-metric specification and executable SQL](TELEMETRY_METRICS_AUDIT.md)
 - [Synthetic PostgreSQL and HTTP verification](docs/evidence/telemetry/ctr-integration.json)
 - [Unit and route tests](docs/evidence/telemetry/unit-tests.txt)
+
+## Lab 5: PostgreSQL, Supabase, CRUD, and RLS
+
+- [Lab report and reproduction](LAB5_DATABASE.md)
+- [Entity relationships](docs/lab5/ERD.md)
+- [AI collaboration](docs/lab5/AI_LOG.md)
+- [RLS verification](docs/evidence/lab5/rls-http.json)
+- [CRUD verification](docs/evidence/lab5/crud-api.json)
+- [Credential isolation](docs/evidence/lab5/secret-hygiene.json)

@@ -1,0 +1,122 @@
+name: Lab 5 Database and RLS
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab5-database-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab5-database:
+    name: Supabase rebuild, RLS, CRUD and UI
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Prepare evidence
+        run: mkdir -p docs/evidence/lab5/ci
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run lint
+          npm test 2>&1 | tee docs/evidence/lab5/ci/unit-tests.txt
+
+      - name: Start isolated local Supabase
+        run: python3 scripts/lab5/start-local.py
+
+      - name: Verify clean migration rebuild
+        run: |
+          python3 scripts/lab5/verify-rebuild.py
+          cp docs/evidence/lab5/schema-rebuild.json docs/evidence/lab5/ci/schema-rebuild.json
+
+      - name: Wait for Auth and REST
+        run: python3 scripts/lab5/wait-ready.py
+
+      - name: Seed fictional records and test RLS
+        run: |
+          python3 scripts/lab5/seed.py
+          cp docs/evidence/lab5/seed.json docs/evidence/lab5/ci/seed.json
+          python3 scripts/lab5/verify-rls.py
+          cp docs/evidence/lab5/rls-http.json docs/evidence/lab5/ci/rls-http.json
+
+      - name: Production build
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee docs/evidence/lab5/ci/build.txt
+
+      - name: Start Lab 5 application
+        shell: bash
+        run: |
+          npm run dev:lab5 > .lab5-private/application.log 2>&1 &
+          echo $! > .lab5-private/application.pid
+          python3 scripts/lab5/wait-ready.py --app
+
+      - name: Verify authorized and forbidden CRUD requests
+        run: |
+          python3 scripts/lab5/verify-api.py
+          cp docs/evidence/lab5/crud-api.json docs/evidence/lab5/ci/crud-api.json
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser verification
+        shell: bash
+        env:
+          CI: "true"
+        run: |
+          set -euo pipefail
+          npx playwright test --config=playwright.lab5.config.ts 2>&1 | tee docs/evidence/lab5/ci/browser-tests.txt
+          cp docs/evidence/lab5/axe.json docs/evidence/lab5/ci/axe.json
+          cp docs/evidence/lab5/ui-375px.png docs/evidence/lab5/ci/ui-375px.png
+
+      - name: Verify credential isolation
+        run: |
+          python3 scripts/lab5/verify-secret-hygiene.py
+          cp docs/evidence/lab5/secret-hygiene.json docs/evidence/lab5/ci/secret-hygiene.json
+
+      - name: Collect safe failure diagnostics
+        if: failure()
+        run: |
+          docker ps --all --format 'table {{.Names}}\t{{.Status}}' > docs/evidence/lab5/ci/container-status.txt
+          df -h / > docs/evidence/lab5/ci/disk-space.txt
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab5-database-${{ github.run_id }}
+          path: docs/evidence/lab5/ci/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Clean up isolated runner environment
+        if: always()
+        shell: bash
+        run: |
+          if test -f .lab5-private/application.pid; then
+            kill "$(cat .lab5-private/application.pid)" 2>/dev/null || true
+          fi
+          if test -d .lab5-private; then
+            npx --no-install supabase stop > .lab5-private/stop.log 2>&1 || true
+          fi
+          rm -f .env.local

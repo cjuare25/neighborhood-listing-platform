@@ -10,3 +10,4 @@ test-results
 *.pem
 *.key
 npm-debug.log*
+.lab5-private/
