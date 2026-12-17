@@ -41,21 +41,52 @@ test("three actual API outcomes are visibly disclosed and explained", async ({ p
 });
 
 test("pending responses have a mounted loading status", async ({ page }) => {
+  let hold = false;
+  let heldRequests = 0;
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });
+
   await page.route("**/api/lab6/match?*", async (route) => {
-    await gate;
+    const id = new URL(route.request().url()).searchParams.get("propertyId");
+    if (hold && id === fixtures.exact.property_id) {
+      heldRequests += 1;
+      await gate;
+    }
     await route.continue();
   });
 
+  const response = await page.goto("/lab6");
+  expect(response?.status()).toBe(200);
+
+  const card = exactCard(page);
+  const status = card.getByRole("status");
+  await expect(card.getByText(disclosure, { exact: true })).toBeVisible();
+  await expect(status).toHaveText("Sponsor loaded.");
+
+  await status.evaluate((element) => {
+    element.setAttribute("data-loading-test", "original-status");
+  });
+
   try {
-    await page.goto("/lab6");
-    await expect(page.getByRole("status")).toHaveCount(3);
-    await expect(page.getByRole("status").first()).toHaveText("Loading sponsor…");
+    hold = true;
+    await card.getByRole("button", { name: "Refresh sponsor" }).click();
+    await expect.poll(() => heldRequests).toBe(1);
+    await expect(status).toHaveText("Loading sponsor…");
+    await expect(status).toHaveAttribute(
+      "data-loading-test", "original-status",
+    );
+    await expect(card.getByRole("button")).toHaveAttribute(
+      "aria-disabled", "true",
+    );
   } finally {
+    hold = false;
     release();
   }
-  await expect(page.getByText(disclosure, { exact: true })).toHaveCount(2);
+
+  await expect(status).toHaveText("Sponsor loaded.");
+  await expect(status).toHaveAttribute(
+    "data-loading-test", "original-status",
+  );
 });
 
 test("keyboard retry retains focus and the document", async ({ page }) => {

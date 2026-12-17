@@ -67,3 +67,13 @@ No profiling or sensitive-trait targeting was added.
 
 Implementation commit: ad1ac87258c29c72364f90c96f5494668b869ff9
 The completed log and evidence will be included in the Lab 6 PR.
+
+## CI loading-state test follow-up
+
+The initial CI run passed six browser tests but found zero status
+elements in the pending-response test. The revised test establishes
+a loaded page, holds one sponsor refresh request, and verifies that
+the original status element remains mounted during loading and recovery.
+
+All seven browser tests passed locally after this change.
+The follow-up CI run remains pending.
