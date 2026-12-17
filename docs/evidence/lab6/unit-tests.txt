@@ -1,0 +1,27 @@
+
+> neighborhood-listing-platform@0.1.0 test
+> vitest run src
+
+
+ RUN  v4.1.12 /workspaces/neighborhood-listing-platform
+
+ ✓ src/components/components.test.tsx (11 tests) 309ms
+ ✓ src/app/api/analytics/route.test.ts (7 tests) 164ms
+ ✓ src/lib/security/cors.test.ts (10 tests) 72ms
+ ✓ src/lib/lab6/selector-adversarial.test.ts (23 tests) 19ms
+ ✓ src/lib/contracts/catalog.test.ts (11 tests) 12ms
+ ✓ src/lib/lab6/selector.test.ts (19 tests) 17ms
+ ✓ src/lib/security/property-search.test.ts (17 tests) 17ms
+ ✓ src/lib/security/property-query.test.ts (16 tests) 14ms
+ ✓ src/lib/sponsor-url.test.ts (10 tests) 11ms
+ ✓ src/lib/lab6/receipt.test.ts (11 tests) 13ms
+ ✓ src/lib/security/rate-limit.test.ts (7 tests) 18ms
+ ✓ src/lib/search-url.test.ts (8 tests) 12ms
+ ✓ src/lib/favorites-store.test.ts (15 tests) 10ms
+ ✓ src/lib/analytics/sponsor-ctr.test.ts (10 tests) 13ms
+ ✓ src/lib/sponsor-selection.test.ts (2 tests) 4ms
+
+ Test Files  15 passed (15)
+      Tests  177 passed (177)
+   Start at  09:19:40
+   Duration  10.89s (transform 587ms, setup 2.86s, import 1.59s, tests 706ms, environment 1.64s)

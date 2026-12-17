@@ -135,3 +135,9 @@ See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, 
 - [RLS verification](docs/evidence/lab5/rls-http.json)
 - [CRUD verification](docs/evidence/lab5/crud-api.json)
 - [Credential isolation](docs/evidence/lab5/secret-hygiene.json)
+
+## Lab 6: Contextual Sponsor Matching
+
+- Report: [LAB6_SPONSOR_MATCHING.md](LAB6_SPONSOR_MATCHING.md)
+- AI decisions: [docs/lab6/AI_LOG.md](docs/lab6/AI_LOG.md)
+- Evidence: [docs/evidence/lab6/](docs/evidence/lab6/)

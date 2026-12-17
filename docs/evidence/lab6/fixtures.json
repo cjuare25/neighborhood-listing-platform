@@ -1,0 +1,23 @@
+{
+  "exact": {
+    "property_id": "d1254f88-0f50-5fef-bdd8-e9886808dc6b",
+    "zip_code": "91101",
+    "expected_match": "exact_zip",
+    "campaign_id": "aadf8c4d-cd7f-56d8-a5ec-99b0e2b4f490",
+    "sponsor_id": "bac2f2f3-aa5a-5cfa-b4c1-fce15d5651d0"
+  },
+  "nearby": {
+    "property_id": "673bb1d5-6601-5733-b0b5-5cdc2ea1e469",
+    "zip_code": "91104",
+    "expected_match": "nearby",
+    "campaign_id": "6fada94e-4411-5c48-aa19-1b96535b2753",
+    "sponsor_id": "cfdd28a5-0c72-5ff4-9509-8eb070ac30ef"
+  },
+  "house": {
+    "property_id": "2bf5f526-077e-54ff-bfcb-5bab65c9b4b0",
+    "zip_code": "99999",
+    "expected_match": null,
+    "campaign_id": null,
+    "sponsor_id": null
+  }
+}

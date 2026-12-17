@@ -1,0 +1,11 @@
+
+Running 7 tests using 1 worker
+
+[1/7] [chromium] › tests/lab6/sponsors.spec.ts:19:1 › three actual API outcomes are visibly disclosed and explained
+[2/7] [chromium] › tests/lab6/sponsors.spec.ts:43:1 › pending responses have a mounted loading status
+[3/7] [chromium] › tests/lab6/sponsors.spec.ts:61:1 › keyboard retry retains focus and the document
+[4/7] [chromium] › tests/lab6/sponsors.spec.ts:90:1 › an unsafe API link is rejected before rendering
+[5/7] [chromium] › tests/lab6/sponsors.spec.ts:119:1 › render acknowledgements send only the placement receipt
+[6/7] [chromium] › tests/lab6/sponsors.spec.ts:134:1 › selected automated accessibility checks pass
+[7/7] [chromium] › tests/lab6/sponsors.spec.ts:148:1 › the page reflows at 375 pixels without horizontal overflow
+  7 passed (34.6s)

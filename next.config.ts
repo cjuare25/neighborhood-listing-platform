@@ -28,6 +28,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/api/lab6/click",
+        headers: [
+          {
+            key: "Referrer-Policy",
+            value: "no-referrer",
+          },
+        ],
+      },
     ];
   },
 };

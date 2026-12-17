@@ -1,0 +1,51 @@
+{
+  "tested_at_utc": "2026-12-17T09:17:31.649601+00:00",
+  "passed": true,
+  "scope": "Isolated local Supabase, fictional fixtures",
+  "tables": [
+    {
+      "table": "contextual_property_areas",
+      "rls": true,
+      "anonymous_access": false,
+      "authenticated_access": false
+    },
+    {
+      "table": "contextual_sponsor_campaigns",
+      "rls": true,
+      "anonymous_access": false,
+      "authenticated_access": false
+    },
+    {
+      "table": "contextual_campaign_zip_scopes",
+      "rls": true,
+      "anonymous_access": false,
+      "authenticated_access": false
+    },
+    {
+      "table": "contextual_sponsor_events",
+      "rls": true,
+      "anonymous_access": false,
+      "authenticated_access": false
+    }
+  ],
+  "client_function_execution_denied": true,
+  "explain_plans": [
+    {
+      "example": "exact",
+      "planning_ms": 17.837,
+      "execution_ms": 0.393
+    },
+    {
+      "example": "nearby",
+      "planning_ms": 1.962,
+      "execution_ms": 0.572
+    },
+    {
+      "example": "house",
+      "planning_ms": 2.082,
+      "execution_ms": 0.392
+    }
+  ],
+  "additional_performance_indexes_created": false,
+  "limitation": "Small-fixture plans are not production load tests."
+}

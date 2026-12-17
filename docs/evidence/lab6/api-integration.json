@@ -1,0 +1,120 @@
+{
+  "tested_at_utc": "2026-12-17T08:52:44.844048+00:00",
+  "scope": "Local HTTP routes and real Supabase PostgreSQL",
+  "passed": true,
+  "check_count": 22,
+  "checks": [
+    {
+      "name": "exact fixture produces its expected outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "nearby fixture produces its expected outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "house fixture produces its expected outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "Rendered placement records an impression",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "Repeated impression receipt is deduplicated",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "HEAD does not count as a click",
+      "http_status": 405,
+      "passed": true
+    },
+    {
+      "name": "Approved stored destination redirects",
+      "http_status": 302,
+      "passed": true
+    },
+    {
+      "name": "Repeated click is safe",
+      "http_status": 302,
+      "passed": true
+    },
+    {
+      "name": "Destination URL overrides are rejected",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "name": "Repeated query parameters are rejected",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "name": "Client ZIP overrides are rejected",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "name": "Unapproved browser origin is rejected",
+      "http_status": 403,
+      "passed": true
+    },
+    {
+      "name": "Forged receipt is rejected",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "name": "Extra identifying event fields are rejected",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "name": "Paused campaign cannot redirect",
+      "http_status": 410,
+      "passed": true
+    },
+    {
+      "name": "Paused campaign produces a house outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "Unapproved campaign cannot redirect",
+      "http_status": 410,
+      "passed": true
+    },
+    {
+      "name": "Unapproved campaign produces a house outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "Unsafe stored destination cannot redirect",
+      "http_status": 410,
+      "passed": true
+    },
+    {
+      "name": "Unsafe stored destination produces a house outcome",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "name": "Expired campaign cannot redirect",
+      "http_status": 410,
+      "passed": true
+    },
+    {
+      "name": "Expired campaign produces a house outcome",
+      "http_status": 200,
+      "passed": true
+    }
+  ],
+  "temporary_events_removed": true,
+  "credentials_recorded": false
+}

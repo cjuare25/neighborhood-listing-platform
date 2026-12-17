@@ -1,0 +1,23 @@
+{
+  "tested_at_utc": "2026-12-17T08:29:37.216656+00:00",
+  "passed": true,
+  "data_type": "FICTIONAL LOCAL LAB FIXTURES",
+  "geographic_distances": "SYNTHETIC: not measured real-world distances",
+  "checks": [
+    {
+      "example": "exact",
+      "eligible_candidate_count": 1,
+      "internal_notes_excluded": true
+    },
+    {
+      "example": "nearby",
+      "eligible_candidate_count": 1,
+      "internal_notes_excluded": true
+    },
+    {
+      "example": "house",
+      "eligible_candidate_count": 0,
+      "internal_notes_excluded": true
+    }
+  ]
+}
