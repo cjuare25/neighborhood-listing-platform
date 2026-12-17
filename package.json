@@ -14,7 +14,9 @@
     "test:rls": "node --env-file-if-exists=.env.local scripts/test-rls.mjs",
     "test:smoke": "node scripts/smoke-test.mjs",
     "rollback:production": "bash scripts/rollback-production.sh",
-    "dev:lab5": "node scripts/lab5/start-app.mjs"
+    "dev:lab5": "node scripts/lab5/start-app.mjs",
+    "dev:lab6": "node scripts/lab6/start-app.mjs",
+    "start:lab6": "node scripts/lab6/start-production.mjs"
   },
   "dependencies": {
     "bullmq": "^6.7.14",

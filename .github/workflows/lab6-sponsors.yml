@@ -1,0 +1,148 @@
+name: Lab 6 Contextual Sponsors
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab6-sponsors-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Prepare fresh evidence
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          root = Path("docs/evidence/lab6")
+          root.mkdir(parents=True, exist_ok=True)
+          names = [
+              "unit-tests.txt", "build.txt", "dependencies-final.json",
+              "api-integration.json", "database-verification.json",
+              "browser-tests.txt", "axe.json", "demo.png",
+              "seed.json", "secret-hygiene.json",
+          ]
+          for name in names:
+              (root / name).unlink(missing_ok=True)
+          for path in root.glob("explain-*.json"):
+              path.unlink()
+          PYTHON
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests and lint
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee docs/evidence/lab6/unit-tests.txt
+          npm run lint
+
+      - name: Production build
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee docs/evidence/lab6/build.txt
+
+      - name: Dependency audit
+        run: npm audit --json > docs/evidence/lab6/dependencies-final.json
+
+      - name: Start isolated local Supabase
+        run: |
+          python3 scripts/lab5/start-local.py
+          python3 scripts/lab5/wait-ready.py
+
+      - name: Seed fictional records
+        run: |
+          python3 scripts/lab5/seed.py
+          python3 scripts/lab6/seed.py
+
+      - name: Database access and EXPLAIN verification
+        run: python3 scripts/lab6/verify-database.py
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start Lab 6 application
+        shell: bash
+        run: |
+          npm run start:lab6 > .lab5-private/lab6-app.log 2>&1 &
+          echo $! > .lab5-private/lab6-app.pid
+          python3 scripts/lab5/wait-ready.py --app
+
+      - name: Real API and PostgreSQL tests
+        run: python3 scripts/lab6/verify-api.py
+
+      - name: Browser tests
+        shell: bash
+        env:
+          CI: "true"
+        run: |
+          set -o pipefail
+          npx playwright test --config=playwright.lab6.config.ts 2>&1 | tee docs/evidence/lab6/browser-tests.txt
+
+      - name: Verify credential isolation
+        run: |
+          python3 scripts/lab5/verify-secret-hygiene.py
+          cp docs/evidence/lab5/secret-hygiene.json docs/evidence/lab6/secret-hygiene.json
+
+      - name: Scan commit files and history
+        run: |
+          python3 scripts/security/scan-secrets.py
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          report = json.loads(
+              Path("docs/evidence/security/secrets-scan.json").read_text()
+          )
+          assert report["potential_findings"] == 0
+          assert all(
+              scan["scanner_exit_code"] == 0
+              for scan in report["scans"]
+          )
+          PYTHON
+
+      - name: Upload browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab6-browser-failures-${{ github.run_id }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload Lab 6 evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab6-sponsors-${{ github.run_id }}
+          path: docs/evidence/lab6/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Stop isolated services
+        if: always()
+        shell: bash
+        run: |
+          if test -f .lab5-private/lab6-app.pid; then
+            kill "$(cat .lab5-private/lab6-app.pid)" 2>/dev/null || true
+          fi
+          if test -f .env.local; then
+            npx supabase stop > .lab5-private/stop.log 2>&1 || true
+          fi
