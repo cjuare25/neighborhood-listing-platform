@@ -82,7 +82,7 @@ jobs:
       - name: Start Lab 6 application
         shell: bash
         run: |
-          npm run dev:lab6 > .lab5-private/lab6-app.log 2>&1 &
+          npm run start:lab6 > .lab5-private/lab6-app.log 2>&1 &
           echo $! > .lab5-private/lab6-app.pid
           python3 scripts/lab5/wait-ready.py --app
 
@@ -117,6 +117,15 @@ jobs:
               for scan in report["scans"]
           )
           PYTHON
+
+      - name: Upload browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab6-browser-failures-${{ github.run_id }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Upload Lab 6 evidence
         if: always()

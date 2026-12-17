@@ -8,4 +8,4 @@ Running 7 tests using 1 worker
 [5/7] [chromium] › tests/lab6/sponsors.spec.ts:150:1 › render acknowledgements send only the placement receipt
 [6/7] [chromium] › tests/lab6/sponsors.spec.ts:165:1 › selected automated accessibility checks pass
 [7/7] [chromium] › tests/lab6/sponsors.spec.ts:179:1 › the page reflows at 375 pixels without horizontal overflow
-  7 passed (31.6s)
+  7 passed (23.6s)

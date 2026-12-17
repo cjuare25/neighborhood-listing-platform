@@ -1,3 +1,4 @@
+import os
 import json
 import sys
 from datetime import datetime, timezone
@@ -11,7 +12,7 @@ from urllib.request import (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lab5"))
 from common import request, require
 
-BASE = "http://127.0.0.1:3002"
+BASE = os.environ.get("LAB6_BASE_URL", "http://127.0.0.1:3002")
 fixtures = json.loads(Path("docs/evidence/lab6/fixtures.json").read_text())
 checks = []
 receipts = set()

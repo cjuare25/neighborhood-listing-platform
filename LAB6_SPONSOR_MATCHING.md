@@ -197,3 +197,20 @@ changes. Gemini supplied a static adversarial review.
 
 The Lab 6 CI workflow is .github/workflows/lab6-sponsors.yml.
 PR checks and any additional manual review remain pending until run.
+
+## Production-mode CI verification
+
+Development-server CI runs produced varying browser assertion timeouts.
+The underlying cause was not established from those logs.
+
+CI now starts the built standalone production server using
+npm run start:lab6. Local verification on port 3003 passed all 22
+HTTP/PostgreSQL checks and all seven browser tests. Test assertions
+and sponsor eligibility rules were preserved.
+
+The launcher loads ignored server configuration at runtime and copies
+the required static/public assets into the standalone directory.
+CI retains browser failure diagnostics if a subsequent run fails.
+
+The local class configuration remains isolated from hosted deployment.
+The updated CI result is pending at the time of this note.

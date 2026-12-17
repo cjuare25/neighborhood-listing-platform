@@ -13,8 +13,8 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T22:42:22.637Z",
-  "url": "http://127.0.0.1:3002/lab6",
+  "timestamp": "2026-12-17T23:43:59.911Z",
+  "url": "http://127.0.0.1:3003/lab6",
   "toolOptions": {
     "runOnly": {
       "type": "tag",
@@ -84,6 +84,25 @@
       "description": "Ensure every ARIA button, link and menuitem has an accessible name",
       "help": "ARIA commands must have an accessible name",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "aria-hidden-focus",
+      "impact": null,
+      "tags": [
+        "cat.name-role-value",
+        "wcag2a",
+        "wcag412",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "RGAAv4",
+        "RGAA-10.8.1"
+      ],
+      "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+      "help": "ARIA hidden element must not be focusable or contain focusable elements",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
       "nodes": []
     },
     {
@@ -898,9 +917,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3f5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3elubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"]"
           ]
         },
         {
@@ -940,7 +959,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -980,7 +999,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -1018,9 +1037,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3n5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3mlubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"]"
           ]
         },
         {
@@ -1060,7 +1079,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1100,7 +1119,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -1138,9 +1157,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3v5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3ulubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"]"
           ]
         },
         {
@@ -1180,7 +1199,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1220,7 +1239,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         },
         {
@@ -1297,9 +1316,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3f5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3elubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"]"
           ]
         },
         {
@@ -1317,7 +1336,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1335,7 +1354,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -1351,9 +1370,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3n5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3mlubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"]"
           ]
         },
         {
@@ -1371,7 +1390,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1389,7 +1408,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -1405,9 +1424,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3v5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3ulubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"]"
           ]
         },
         {
@@ -1425,7 +1444,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1443,7 +1462,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         },
         {
@@ -1500,7 +1519,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1518,7 +1537,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1536,7 +1555,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1601,61 +1620,6 @@
       ]
     },
     {
-      "id": "aria-hidden-focus",
-      "impact": null,
-      "tags": [
-        "cat.name-role-value",
-        "wcag2a",
-        "wcag412",
-        "TTv5",
-        "TT6.a",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "RGAAv4",
-        "RGAA-10.8.1"
-      ],
-      "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
-      "help": "ARIA hidden element must not be focusable or contain focusable elements",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div aria-hidden=\"true\" data-dot=\"true\"></div>",
-          "target": [
-            [
-              "nextjs-portal",
-              "div[aria-hidden=\"true\"]"
-            ]
-          ]
-        }
-      ]
-    },
-    {
       "id": "aria-prohibited-attr",
       "impact": null,
       "tags": [
@@ -1684,9 +1648,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3f5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3elubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"]"
           ]
         },
         {
@@ -1704,7 +1668,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1722,7 +1686,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -1738,9 +1702,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3n5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3mlubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"]"
           ]
         },
         {
@@ -1758,7 +1722,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1776,7 +1740,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -1792,9 +1756,9 @@
             }
           ],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3v5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3ulubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"]"
           ]
         },
         {
@@ -1812,7 +1776,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1830,7 +1794,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         },
         {
@@ -1887,7 +1851,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1905,7 +1869,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1923,7 +1887,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -1994,7 +1958,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2026,7 +1990,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2058,7 +2022,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2141,9 +2105,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3f5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3elubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"]"
           ]
         },
         {
@@ -2175,7 +2139,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2207,7 +2171,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -2237,9 +2201,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3n5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3mlubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"]"
           ]
         },
         {
@@ -2271,7 +2235,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2303,7 +2267,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -2333,9 +2297,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3v5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3ulubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"]"
           ]
         },
         {
@@ -2367,7 +2331,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2399,7 +2363,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         },
         {
@@ -2468,9 +2432,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3f5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3elubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"]"
           ]
         },
         {
@@ -2488,7 +2452,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2506,7 +2470,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -2522,9 +2486,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3n5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3mlubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"]"
           ]
         },
         {
@@ -2542,7 +2506,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2560,7 +2524,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -2576,9 +2540,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<aside aria-labelledby=\"_R_3v5esnelb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
+          "html": "<aside aria-labelledby=\"_R_3ulubtb_\" class=\"mt-5 rounded-xl border border-slate-400 bg-white p-5\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"]"
           ]
         },
         {
@@ -2596,7 +2560,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -2614,7 +2578,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         },
         {
@@ -2676,7 +2640,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -2694,7 +2658,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -2712,7 +2676,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         }
       ]
@@ -2763,9 +2727,9 @@
                   ]
                 },
                 {
-                  "html": "<h3 id=\"_R_3f5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+                  "html": "<h3 id=\"_R_3elubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
                   "target": [
-                    "#_R_3f5esnelb_"
+                    "#_R_3elubtb_"
                   ]
                 },
                 {
@@ -2775,9 +2739,9 @@
                   ]
                 },
                 {
-                  "html": "<h3 id=\"_R_3n5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+                  "html": "<h3 id=\"_R_3mlubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
                   "target": [
-                    "#_R_3n5esnelb_"
+                    "#_R_3mlubtb_"
                   ]
                 },
                 {
@@ -2787,9 +2751,9 @@
                   ]
                 },
                 {
-                  "html": "<h3 id=\"_R_3v5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+                  "html": "<h3 id=\"_R_3ulubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
                   "target": [
-                    "#_R_3v5esnelb_"
+                    "#_R_3ulubtb_"
                   ]
                 }
               ],
@@ -2814,7 +2778,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<html lang=\"en\" class=\"__variable_8eaea4 __variable_8c25df h-full antialiased\">",
+          "html": "<html lang=\"en\" class=\"T19VSG_variable _8Li5zG_variable h-full antialiased\">",
           "target": [
             "html"
           ]
@@ -2960,9 +2924,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3f5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3elubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3f5esnelb_"
+            "#_R_3elubtb_"
           ]
         },
         {
@@ -2987,7 +2951,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -3012,7 +2976,7 @@
           "impact": null,
           "html": "<p class=\"font-bold text-slate-900\">Sponsored · Demonstration sponsor</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .mt-3 > .font-bold.text-slate-900"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .mt-3 > .font-bold.text-slate-900"
           ]
         },
         {
@@ -3037,7 +3001,7 @@
           "impact": null,
           "html": "<p class=\"mt-2 text-lg font-semibold text-slate-900\">Fictional Exact ZIP Partner</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .mt-3 > .text-lg.font-semibold.mt-2"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .mt-3 > .text-lg.font-semibold.mt-2"
           ]
         },
         {
@@ -3062,7 +3026,7 @@
           "impact": null,
           "html": "<p class=\"mt-2 text-slate-700\">Eligible campaign for this property's exact ZIP.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .mt-3 > .text-slate-700.mt-2"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .mt-3 > .text-slate-700.mt-2"
           ]
         },
         {
@@ -3087,7 +3051,7 @@
           "impact": null,
           "html": "<a href=\"/api/lab6/click?rece...\" rel=\"sponsored noopener n...\" referrerpolicy=\"no-referrer\" class=\"mt-4 inline-block ro...\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
           ]
         },
         {
@@ -3112,7 +3076,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -3185,9 +3149,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3n5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3mlubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3n5esnelb_"
+            "#_R_3mlubtb_"
           ]
         },
         {
@@ -3212,7 +3176,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">Sponsor loaded.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -3237,7 +3201,7 @@
           "impact": null,
           "html": "<p class=\"font-bold text-slate-900\">Sponsored · Demonstration sponsor</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .mt-3 > .font-bold.text-slate-900"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .mt-3 > .font-bold.text-slate-900"
           ]
         },
         {
@@ -3262,7 +3226,7 @@
           "impact": null,
           "html": "<p class=\"mt-2 text-lg font-semibold text-slate-900\">Fictional Nearby Partner</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .mt-3 > .text-lg.font-semibold.mt-2"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .mt-3 > .text-lg.font-semibold.mt-2"
           ]
         },
         {
@@ -3287,7 +3251,7 @@
           "impact": null,
           "html": "<p class=\"mt-2 text-slate-700\">Eligible campaign within its documented ZIP-distance scope.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .mt-3 > .text-slate-700.mt-2:nth-child(3)"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .mt-3 > .text-slate-700.mt-2:nth-child(3)"
           ]
         },
         {
@@ -3337,7 +3301,7 @@
           "impact": null,
           "html": "<a href=\"/api/lab6/click?rece...\" rel=\"sponsored noopener n...\" referrerpolicy=\"no-referrer\" class=\"mt-4 inline-block ro...\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
           ]
         },
         {
@@ -3362,7 +3326,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -3435,9 +3399,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3v5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3ulubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3v5esnelb_"
+            "#_R_3ulubtb_"
           ]
         },
         {
@@ -3462,7 +3426,7 @@
           "impact": null,
           "html": "<p role=\"status\" aria-atomic=\"true\" class=\"mt-2 text-slate-700\">House message displayed.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .text-slate-700[role=\"status\"][aria-atomic=\"true\"]"
           ]
         },
         {
@@ -3512,7 +3476,7 @@
           "impact": null,
           "html": "<p class=\"mt-2 text-slate-700\">Explore your neighborhood. No eligible sponsor is available.</p>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .mt-3 > .text-slate-700.mt-2"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > .mt-3 > .text-slate-700.mt-2"
           ]
         },
         {
@@ -3537,7 +3501,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         }
       ]
@@ -3574,7 +3538,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<html lang=\"en\" class=\"__variable_8eaea4 __variable_8c25df h-full antialiased\">",
+          "html": "<html lang=\"en\" class=\"T19VSG_variable _8Li5zG_variable h-full antialiased\">",
           "target": [
             "html"
           ]
@@ -3601,7 +3565,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "_R_3f5esnelb_",
+              "data": "_R_3elubtb_",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -3610,16 +3574,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3f5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3elubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3f5esnelb_"
+            "#_R_3elubtb_"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "_R_3n5esnelb_",
+              "data": "_R_3mlubtb_",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -3628,16 +3592,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3n5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3mlubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3n5esnelb_"
+            "#_R_3mlubtb_"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "_R_3v5esnelb_",
+              "data": "_R_3ulubtb_",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -3646,9 +3610,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h3 id=\"_R_3v5esnelb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
+          "html": "<h3 id=\"_R_3ulubtb_\" class=\"text-lg font-bold text-slate-900\">Neighborhood partner placement</h3>",
           "target": [
-            "#_R_3v5esnelb_"
+            "#_R_3ulubtb_"
           ]
         }
       ]
@@ -3685,7 +3649,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<html lang=\"en\" class=\"__variable_8eaea4 __variable_8c25df h-full antialiased\">",
+          "html": "<html lang=\"en\" class=\"T19VSG_variable _8Li5zG_variable h-full antialiased\">",
           "target": [
             "html"
           ]
@@ -3724,7 +3688,7 @@
             }
           ],
           "impact": null,
-          "html": "<html lang=\"en\" class=\"__variable_8eaea4 __variable_8c25df h-full antialiased\">",
+          "html": "<html lang=\"en\" class=\"T19VSG_variable _8Li5zG_variable h-full antialiased\">",
           "target": [
             "html"
           ]
@@ -3803,7 +3767,7 @@
           "impact": null,
           "html": "<a href=\"/api/lab6/click?rece...\" rel=\"sponsored noopener n...\" referrerpolicy=\"no-referrer\" class=\"mt-4 inline-block ro...\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
           ]
         },
         {
@@ -3829,7 +3793,7 @@
           "impact": null,
           "html": "<a href=\"/api/lab6/click?rece...\" rel=\"sponsored noopener n...\" referrerpolicy=\"no-referrer\" class=\"mt-4 inline-block ro...\">",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > .mt-3 > .inline-block.bg-blue-800.text-white"
           ]
         }
       ]
@@ -3904,7 +3868,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3f5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3elubtb_\"] > button"
           ]
         },
         {
@@ -3922,7 +3886,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3n5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3mlubtb_\"] > button"
           ]
         },
         {
@@ -3940,7 +3904,7 @@
           "impact": null,
           "html": "<button type=\"button\" aria-disabled=\"false\" class=\"mt-4 block rounded border border-slate-600 px-4 py-3 font-semibold text-slate-900 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-700\">Refresh sponsor</button>",
           "target": [
-            "aside[aria-labelledby=\"_R_3v5esnelb_\"] > .block.border-slate-600[type=\"button\"]"
+            "aside[aria-labelledby=\"_R_3ulubtb_\"] > button"
           ]
         }
       ]
