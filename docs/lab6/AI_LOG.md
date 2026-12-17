@@ -65,5 +65,5 @@ No profiling or sensitive-trait targeting was added.
 
 ## Commit attribution
 
-Implementation commit: pending final commit.
+Implementation commit: ad1ac87258c29c72364f90c96f5494668b869ff9
 The completed log and evidence will be included in the Lab 6 PR.
