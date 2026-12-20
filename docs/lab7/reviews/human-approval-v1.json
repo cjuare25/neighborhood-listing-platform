@@ -1,0 +1,17 @@
+{
+  "reviewedBy": "Citlaly Juarez",
+  "reviewedAt": "2026-12-20T08:09:23.596Z",
+  "scope": "Fictional classroom content only",
+  "briefId": "echo-demo-coffee-v1",
+  "sourceBriefSha256": "b0368e14b83a9e4a77cc890af903f1a131621dfee2c098db0dbb0a651d95c138",
+  "selectedVariantId": "chatgpt-1",
+  "selectedText": "Echo Demo Coffee: 10% off drip coffee. Fictional classroom offer.",
+  "imageKeys": [
+    "property-illustration",
+    "coffee-storefront"
+  ],
+  "imageConfirmation": "IMAGES REVIEWED",
+  "copyConfirmation": "APPROVE CHATGPT-1",
+  "geminiModel": "Not recorded",
+  "realBusinessAuthorizationClaimed": false
+}

@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-20T07:50:02.993Z",
+  "sharpVersion": "0.35.5",
+  "assets": [
+    {
+      "key": "property-illustration",
+      "input": "public/assets/property-listing.jpg",
+      "expectedSha256": "8089869e8af561d3986eb15c034dc759625d8ce3e6e1375da605980e0c434696",
+      "creator": "Shixart1985",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modern_house_exterior_with_red_roof_and_landscaped_garden_under_clear_blue_sky.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "purpose": "Informational illustration; not a photograph of the sample listing.",
+      "alt": "Illustrative house exterior with a tile roof and garden.",
+      "attribution": "House photograph by Shixart1985, CC BY 2.0. Cropped, resized, and re-encoded.",
+      "repositoryCustodian": "Team E — Echo",
+      "approvalStatus": "pending_human_review",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "expirationNote": "No asset expiration recorded; campaign dates are enforced separately.",
+      "source": {
+        "width": 1280,
+        "height": 853,
+        "bytes": 364673,
+        "sha256": "8089869e8af561d3986eb15c034dc759625d8ce3e6e1375da605980e0c434696",
+        "containsExif": true
+      },
+      "transformations": [
+        "Centered 16:9 crop",
+        "Responsive resize",
+        "Lossy WebP or AVIF encoding",
+        "Embedded metadata omitted"
+      ],
+      "derivatives": [
+        {
+          "path": "public/assets/lab7/property-illustration-640.webp",
+          "url": "/assets/lab7/property-illustration-640.webp",
+          "width": 640,
+          "height": 360,
+          "format": "webp",
+          "bytes": 35758,
+          "sha256": "a70140d3f87b0bfbc6d76f1cabc0a093bd552776e89accea98597bdf66fa326d",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/property-illustration-640.avif",
+          "url": "/assets/lab7/property-illustration-640.avif",
+          "width": 640,
+          "height": 360,
+          "format": "avif",
+          "bytes": 19415,
+          "sha256": "5db1f261d860a4243b34c9b0b3a414611feadffde084e4b11b4374d8a9470591",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/property-illustration-960.webp",
+          "url": "/assets/lab7/property-illustration-960.webp",
+          "width": 960,
+          "height": 540,
+          "format": "webp",
+          "bytes": 89006,
+          "sha256": "6f1aaffcfd658d5fd8aba05d213c4a389ca1ff62aa270fc44f9521c9767718e7",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/property-illustration-960.avif",
+          "url": "/assets/lab7/property-illustration-960.avif",
+          "width": 960,
+          "height": 540,
+          "format": "avif",
+          "bytes": 46370,
+          "sha256": "aca1e74a96f0f2eca00a109bc2847dc921188c69d8b5221e7326abfe3ba7d26b",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/property-illustration-1280.webp",
+          "url": "/assets/lab7/property-illustration-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "format": "webp",
+          "bytes": 182486,
+          "sha256": "7c9709832793b7a3220b864503f527565973717bec99a21ed5848285c25d0076",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/property-illustration-1280.avif",
+          "url": "/assets/lab7/property-illustration-1280.avif",
+          "width": 1280,
+          "height": 720,
+          "format": "avif",
+          "bytes": 94737,
+          "sha256": "692baf62b4daffce6c99ef498e279a32b82974835a3e52c5855109a78ef39c44",
+          "containsExif": false
+        }
+      ]
+    },
+    {
+      "key": "coffee-storefront",
+      "input": "public/assets/business-partner.jpg",
+      "expectedSha256": "72557ebfb7b4a4a76a1d063dfa44b5250a12f5e89c66a0ca4b725f192d3d7946",
+      "creator": "Andy Li",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Down_to_Earth_Coffee_Storefront.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "purpose": "Documentary illustration of a Brighton, UK storefront; no sponsorship or offer is implied.",
+      "alt": "Down to Earth Coffee storefront in Brighton, United Kingdom.",
+      "attribution": "Storefront photograph by Andy Li, CC0 1.0. Cropped, resized, and re-encoded.",
+      "repositoryCustodian": "Team E — Echo",
+      "approvalStatus": "pending_human_review",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "expirationNote": "No asset expiration recorded; campaign dates are enforced separately.",
+      "source": {
+        "width": 1280,
+        "height": 960,
+        "bytes": 428948,
+        "sha256": "72557ebfb7b4a4a76a1d063dfa44b5250a12f5e89c66a0ca4b725f192d3d7946",
+        "containsExif": false
+      },
+      "transformations": [
+        "Centered 16:9 crop",
+        "Responsive resize",
+        "Lossy WebP or AVIF encoding",
+        "Embedded metadata omitted"
+      ],
+      "derivatives": [
+        {
+          "path": "public/assets/lab7/coffee-storefront-640.webp",
+          "url": "/assets/lab7/coffee-storefront-640.webp",
+          "width": 640,
+          "height": 360,
+          "format": "webp",
+          "bytes": 45768,
+          "sha256": "ba0051ad7df11ca89358b2d04d5ca268baca08be9ca95a9d902ed08ecc32af1b",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/coffee-storefront-640.avif",
+          "url": "/assets/lab7/coffee-storefront-640.avif",
+          "width": 640,
+          "height": 360,
+          "format": "avif",
+          "bytes": 24233,
+          "sha256": "35eca4a48f4c3646661ac00a5feba4f5ad42de9bc49d103b45c79361f0a7ffbb",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/coffee-storefront-960.webp",
+          "url": "/assets/lab7/coffee-storefront-960.webp",
+          "width": 960,
+          "height": 540,
+          "format": "webp",
+          "bytes": 103926,
+          "sha256": "4d0ac524cb000a894c3fac4a55cf11cc4302b0293ecad571bad3a7f9e2139939",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/coffee-storefront-960.avif",
+          "url": "/assets/lab7/coffee-storefront-960.avif",
+          "width": 960,
+          "height": 540,
+          "format": "avif",
+          "bytes": 54511,
+          "sha256": "543c86683d4821e1a6d4a8af4e944af9772ef8304aba982b539c29cce1ed497c",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/coffee-storefront-1280.webp",
+          "url": "/assets/lab7/coffee-storefront-1280.webp",
+          "width": 1280,
+          "height": 720,
+          "format": "webp",
+          "bytes": 191484,
+          "sha256": "92567f5ff67231bc907a03c929385ef5646e754e25c4b83cec4f03ee6a685652",
+          "containsExif": false
+        },
+        {
+          "path": "public/assets/lab7/coffee-storefront-1280.avif",
+          "url": "/assets/lab7/coffee-storefront-1280.avif",
+          "width": 1280,
+          "height": 720,
+          "format": "avif",
+          "bytes": 99391,
+          "sha256": "9d090b0a25fc1673d4969d0402be1541031d82277914fbeb5d7a22870125c01a",
+          "containsExif": false
+        }
+      ]
+    }
+  ],
+  "humanReviewCompleted": false,
+  "originalFilesModified": false
+}

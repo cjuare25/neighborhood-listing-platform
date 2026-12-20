@@ -1,0 +1,26 @@
+{
+  "testedAt": "2026-12-20T08:19:30.585Z",
+  "httpStatus": 200,
+  "response": {
+    "status": "published",
+    "disclosure": "Sponsored · Fictional classroom demonstration",
+    "offer": {
+      "id": "echo-demo-coffee-publication-v1",
+      "text": "Echo Demo Coffee: 10% off drip coffee. Fictional classroom offer.",
+      "sourceFacts": {
+        "demonstration": true,
+        "businessName": "Echo Demo Coffee",
+        "offer": "10% off drip coffee",
+        "address": "100 Example Way, Example City (fictional)",
+        "startsAt": "2026-12-01T00:00:00.000Z",
+        "endsAt": "2028-01-01T00:00:00.000Z",
+        "destinationUrl": "https://example.com/lab7-coffee"
+      },
+      "approval": {
+        "status": "approved",
+        "approvedAt": "2026-12-20T08:09:23.596Z"
+      }
+    }
+  },
+  "passed": true
+}

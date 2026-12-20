@@ -1,0 +1,35 @@
+{
+  "id": "echo-demo-coffee-v1",
+  "version": 1,
+  "status": "approved",
+  "demonstration": true,
+  "source": "Fictional classroom fixture prepared with ChatGPT assistance.",
+  "reviewedBy": "Citlaly Juarez",
+  "reviewedAt": "2026-12-20T08:09:23.596Z",
+  "maxCharacters": 119,
+  "facts": {
+    "F0": "This is a fictional classroom demonstration, not a redeemable offer.",
+    "F1": "Business name: Echo Demo Coffee.",
+    "F2": "Demonstration offer: 10% off drip coffee.",
+    "F3": "Fictional address: 100 Example Way, Example City.",
+    "F4": "Start: 2026-12-01T00:00:00.000Z.",
+    "F5": "Exclusive end: 2028-01-01T00:00:00.000Z.",
+    "F6": "Placeholder URL: https://example.com/lab7-coffee."
+  },
+  "businessName": "Echo Demo Coffee",
+  "offer": "10% off drip coffee",
+  "address": "100 Example Way, Example City (fictional)",
+  "startsAt": "2026-12-01T00:00:00.000Z",
+  "endsAt": "2028-01-01T00:00:00.000Z",
+  "destinationUrl": "https://example.com/lab7-coffee",
+  "prohibitedWording": [
+    "Superlatives or claims of superiority",
+    "Guarantees or promised outcomes",
+    "Urgency, scarcity, or invented deadlines",
+    "Demographic or sensitive-trait targeting",
+    "Housing eligibility or neighborhood suitability claims",
+    "Unprovided products, prices, hours, or conditions",
+    "Any claim that the real photographed business endorses this offer"
+  ],
+  "imagePolicy": "Do not identify the Brighton storefront as Echo Demo Coffee. Any accompanying photograph must be labeled as an unrelated illustration."
+}

@@ -1,0 +1,107 @@
+{
+  "tool": "ChatGPT",
+  "modelVersion": "Not independently recorded",
+  "briefId": "echo-demo-coffee-v1",
+  "variants": [
+    {
+      "id": "chatgpt-1",
+      "briefId": "echo-demo-coffee-v1",
+      "status": "draft",
+      "text": "Echo Demo Coffee: 10% off drip coffee. Fictional classroom offer.",
+      "characterCount": 65,
+      "trace": [
+        {
+          "phrase": "Echo Demo Coffee",
+          "factIds": [
+            "F1"
+          ]
+        },
+        {
+          "phrase": "10% off drip coffee",
+          "factIds": [
+            "F2"
+          ]
+        },
+        {
+          "phrase": "Fictional classroom offer",
+          "factIds": [
+            "F0"
+          ]
+        }
+      ],
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "chatgpt-2",
+      "briefId": "echo-demo-coffee-v1",
+      "status": "draft",
+      "text": "Fictional classroom offer: 10% off drip coffee at Echo Demo Coffee.",
+      "characterCount": 67,
+      "trace": [
+        {
+          "phrase": "Fictional classroom offer",
+          "factIds": [
+            "F0"
+          ]
+        },
+        {
+          "phrase": "10% off drip coffee",
+          "factIds": [
+            "F2"
+          ]
+        },
+        {
+          "phrase": "Echo Demo Coffee",
+          "factIds": [
+            "F1"
+          ]
+        }
+      ],
+      "approvedBy": null,
+      "approvedAt": null
+    },
+    {
+      "id": "chatgpt-3",
+      "briefId": "echo-demo-coffee-v1",
+      "status": "draft",
+      "text": "Echo Demo Coffee offers 10% off drip coffee in this fictional classroom demonstration.",
+      "characterCount": 86,
+      "trace": [
+        {
+          "phrase": "Echo Demo Coffee",
+          "factIds": [
+            "F1"
+          ]
+        },
+        {
+          "phrase": "10% off drip coffee",
+          "factIds": [
+            "F2"
+          ]
+        },
+        {
+          "phrase": "fictional classroom demonstration",
+          "factIds": [
+            "F0"
+          ]
+        }
+      ],
+      "approvedBy": null,
+      "approvedAt": null
+    }
+  ],
+  "critique": {
+    "unsupportedClaimsIdentified": [],
+    "discriminatoryLanguageIdentified": [],
+    "urgencyOrGuaranteesIdentified": [],
+    "publicationRequirements": [
+      "Human approval of the fictional brief and chosen sentence",
+      "Adjacent demonstration sponsorship disclosure",
+      "Visible offer dates and fictional, non-redeemable notice",
+      "Server and UI length/date checks",
+      "No association with the photographed Brighton business"
+    ],
+    "limitation": "AI critique is not human approval or factual verification of a real offer."
+  }
+}

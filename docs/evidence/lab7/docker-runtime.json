@@ -1,0 +1,50 @@
+{
+  "testedAt": "2026-12-20T08:48:01.575794+00:00",
+  "image": "neighborhood-lab7:verify",
+  "scope": "Temporary local container; no database credentials or volumes supplied",
+  "passed": true,
+  "checks": [
+    {
+      "test": "Container health",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "test": "Approved copy served from Docker",
+      "passed": true,
+      "httpStatus": 200,
+      "publicationId": "echo-demo-coffee-publication-v1"
+    },
+    {
+      "test": "Demonstration page served",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "test": "Approved image bytes match: property-illustration",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 182486
+    },
+    {
+      "test": "Approved image bytes match: coffee-storefront",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 191484
+    },
+    {
+      "test": "Framework image optimization works in Docker",
+      "passed": true,
+      "httpStatus": 200,
+      "contentType": "image/webp",
+      "bytes": 39444
+    },
+    {
+      "test": "Raw AI directory and private configuration excluded",
+      "passed": true,
+      "rawAiDirectory": false,
+      "localEnvironment": false,
+      "privateDirectory": false
+    }
+  ]
+}

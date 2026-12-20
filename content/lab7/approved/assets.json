@@ -1,0 +1,36 @@
+[
+  {
+    "key": "property-illustration",
+    "url": "/assets/lab7/property-illustration-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Illustrative house exterior with a tile roof and garden.",
+    "creator": "Shixart1985",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modern_house_exterior_with_red_roof_and_landscaped_garden_under_clear_blue_sky.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "attribution": "House photograph by Shixart1985, CC BY 2.0. Cropped, resized, and re-encoded.",
+    "notice": "Informational illustration; not a photograph of the sample listing.",
+    "sha256": "7c9709832793b7a3220b864503f527565973717bec99a21ed5848285c25d0076",
+    "status": "approved",
+    "approvedBy": "Citlaly Juarez",
+    "approvedAt": "2026-12-20T08:09:23.596Z"
+  },
+  {
+    "key": "coffee-storefront",
+    "url": "/assets/lab7/coffee-storefront-1280.webp",
+    "width": 1280,
+    "height": 720,
+    "alt": "Down to Earth Coffee storefront in Brighton, United Kingdom.",
+    "creator": "Andy Li",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Down_to_Earth_Coffee_Storefront.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Storefront photograph by Andy Li, CC0 1.0. Cropped, resized, and re-encoded.",
+    "notice": "Documentary illustration of a Brighton, UK storefront; no sponsorship or offer is implied.",
+    "sha256": "92567f5ff67231bc907a03c929385ef5646e754e25c4b83cec4f03ee6a685652",
+    "status": "approved",
+    "approvedBy": "Citlaly Juarez",
+    "approvedAt": "2026-12-20T08:09:23.596Z"
+  }
+]

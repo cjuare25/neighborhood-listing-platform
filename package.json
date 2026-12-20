@@ -47,6 +47,7 @@
     "eslint-config-next": "^16.4.5",
     "jsdom": "^31.2.0",
     "lighthouse": "^13.8.0",
+    "sharp": "0.35.5",
     "supabase": "^2.121.0",
     "tailwindcss": "^4",
     "typescript": "^5",

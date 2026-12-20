@@ -1,0 +1,42 @@
+
+> neighborhood-listing-platform@0.1.0 build
+> next build
+
+▲ Next.js 16.4.5 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 28ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.8s
+  Running TypeScript ...
+  Finished TypeScript in 9.9s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/7) ...
+  Generating static pages using 1 worker (1/7)
+  Generating static pages using 1 worker (3/7)
+  Generating static pages using 1 worker (5/7)
+✓ Generating static pages using 1 worker (7/7) in 349ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/analytics
+├ ƒ /api/filters
+├ ƒ /api/health
+├ ƒ /api/lab5/properties
+├ ƒ /api/lab5/properties/[id]
+├ ƒ /api/lab6/click
+├ ƒ /api/lab6/impression
+├ ƒ /api/lab6/match
+├ ƒ /api/lab7/offer
+├ ƒ /api/properties
+├ ƒ /api/ready
+├ ƒ /api/sponsors
+├ ○ /lab5
+├ ○ /lab6
+└ ○ /lab7
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
