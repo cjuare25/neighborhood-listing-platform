@@ -1,0 +1,153 @@
+{
+  "tables": [
+    {
+      "name": "inquiries",
+      "rls_enabled": true
+    },
+    {
+      "name": "profiles",
+      "rls_enabled": true
+    },
+    {
+      "name": "properties",
+      "rls_enabled": true
+    },
+    {
+      "name": "property_sponsors",
+      "rls_enabled": true
+    },
+    {
+      "name": "sponsors",
+      "rls_enabled": true
+    }
+  ],
+  "database": "postgres",
+  "policies": [
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "inquiries",
+      "permissive": "PERMISSIVE",
+      "policyname": "inquiries_insert_anyone",
+      "schemaname": "public",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM properties property\n  WHERE ((property.id = inquiries.property_id) AND (property.status = 'approved'::text))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM properties property\n  WHERE ((property.id = inquiries.property_id) AND (property.owner_id = ( SELECT auth.uid() AS uid))))) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "inquiries",
+      "permissive": "PERMISSIVE",
+      "policyname": "inquiries_read_property_owner",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(id = ( SELECT auth.uid() AS uid))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profiles_read_self",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'rejected'::text])) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "properties",
+      "permissive": "PERMISSIVE",
+      "policyname": "properties_delete_own",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "properties",
+      "permissive": "PERMISSIVE",
+      "policyname": "properties_insert_own_draft",
+      "schemaname": "public",
+      "with_check": "((owner_id = ( SELECT auth.uid() AS uid)) AND (status = 'draft'::text) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(status = 'approved'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "properties",
+      "permissive": "PERMISSIVE",
+      "policyname": "properties_read_approved",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "properties",
+      "permissive": "PERMISSIVE",
+      "policyname": "properties_read_own",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((owner_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'rejected'::text])) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "properties",
+      "permissive": "PERMISSIVE",
+      "policyname": "properties_update_own_unapproved",
+      "schemaname": "public",
+      "with_check": "((owner_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['draft'::text, 'rejected'::text])) AND (EXISTS ( SELECT 1\n   FROM profiles profile\n  WHERE ((profile.id = ( SELECT auth.uid() AS uid)) AND (profile.role = 'property_owner'::text)))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((EXISTS ( SELECT 1\n   FROM properties property\n  WHERE ((property.id = property_sponsors.property_id) AND (property.status = 'approved'::text)))) AND (EXISTS ( SELECT 1\n   FROM sponsors sponsor\n  WHERE ((sponsor.id = property_sponsors.sponsor_id) AND (sponsor.active_status = true)))))",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "property_sponsors",
+      "permissive": "PERMISSIVE",
+      "policyname": "property_sponsors_read_public",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(active_status = true)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "sponsors",
+      "permissive": "PERMISSIVE",
+      "policyname": "sponsors_read_active",
+      "schemaname": "public",
+      "with_check": null
+    }
+  ],
+  "server_version": "17.11",
+  "service_role_bypasses_rls": true
+}

@@ -1,0 +1,11 @@
+PASS: Anonymous listing modification is rejected — HTTP 401 {"error": "A valid user session is required."}
+PASS: Owner cannot modify another owner's draft — HTTP 404 {"error": "Listing was not found or is not editable."}
+PASS: Direct RLS update affects zero other-owner rows — HTTP 200 []
+PASS: Owner cannot self-approve through the application — HTTP 400 {"error": "Invalid property fields."}
+PASS: SQL-like text is rejected in numeric price — HTTP 400 {"error": "Invalid property fields."}
+PASS: Object payload is rejected in numeric price — HTTP 400 {"error": "Invalid property fields."}
+PASS: SQL-like identifier is rejected before database access — HTTP 400 {"error": "Invalid property identifier."}
+PASS: Unapproved browser origin is rejected — HTTP 403 {"error": "Origin is not allowed."}
+PASS: Security headers are present on the application — HTTP 200 null
+PASS: blocked requests left both fictional records unchanged.
+Saved: docs/evidence/appsec-wcag/security-http.json

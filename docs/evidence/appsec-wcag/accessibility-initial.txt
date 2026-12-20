@@ -1,0 +1,24 @@
+home-light: 0 axe violations; 1 rules marked incomplete.
+home-dark: 0 axe violations; 1 rules marked incomplete.
+lab6-light: 0 axe violations; 0 rules marked incomplete.
+lab6-dark: 1 axe violations; 0 rules marked incomplete.
+{
+  "id": "color-contrast",
+  "impact": "serious",
+  "affected_nodes": 2,
+  "examples": [
+    {
+      "target": [
+        "h1"
+      ],
+      "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 1.11 (foreground color: #0f172b, background color: #0a0a0a, font size: 22.5pt (30px), font weight: bold). Expected contrast ratio of 3:1"
+    },
+    {
+      "target": [
+        ".mt-4.text-slate-700"
+      ],
+      "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 1.91 (foreground color: #314158, background color: #0a0a0a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+    }
+  ]
+}
+Saved accessibility reports and screenshots in: docs/evidence/appsec-wcag/a11y-initial

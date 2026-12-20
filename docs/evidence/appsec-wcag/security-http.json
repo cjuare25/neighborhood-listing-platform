@@ -1,0 +1,142 @@
+{
+  "tested_at_utc": "2026-12-20T06:02:57.108160+00:00",
+  "scope": "Local production runtime and fictional Supabase fixtures",
+  "passed": true,
+  "checks": [
+    {
+      "audit": "A01:2025",
+      "test": "Anonymous listing modification is rejected",
+      "http_status": 401,
+      "response": {
+        "error": "A valid user session is required."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store",
+        "www-authenticate": "Bearer"
+      }
+    },
+    {
+      "audit": "A01:2025",
+      "test": "Owner cannot modify another owner's draft",
+      "http_status": 404,
+      "response": {
+        "error": "Listing was not found or is not editable."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store"
+      }
+    },
+    {
+      "audit": "A01:2025",
+      "test": "Direct RLS update affects zero other-owner rows",
+      "http_status": 200,
+      "response": [],
+      "passed": true
+    },
+    {
+      "audit": "A01:2025",
+      "test": "Owner cannot self-approve through the application",
+      "http_status": 400,
+      "response": {
+        "error": "Invalid property fields."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store"
+      }
+    },
+    {
+      "audit": "A05:2025",
+      "test": "SQL-like text is rejected in numeric price",
+      "http_status": 400,
+      "response": {
+        "error": "Invalid property fields."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store"
+      }
+    },
+    {
+      "audit": "A05:2025",
+      "test": "Object payload is rejected in numeric price",
+      "http_status": 400,
+      "response": {
+        "error": "Invalid property fields."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store"
+      }
+    },
+    {
+      "audit": "A05:2025",
+      "test": "SQL-like identifier is rejected before database access",
+      "http_status": 400,
+      "response": {
+        "error": "Invalid property identifier."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "private, no-store"
+      }
+    },
+    {
+      "audit": "A02:2025",
+      "test": "Unapproved browser origin is rejected",
+      "http_status": 403,
+      "response": {
+        "error": "Origin is not allowed."
+      },
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "audit": "A02:2025",
+      "test": "Security headers are present on the application",
+      "http_status": 200,
+      "response": null,
+      "passed": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "content-security-policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+        "cache-control": "s-maxage=31536000"
+      }
+    }
+  ],
+  "credentials_recorded": false
+}

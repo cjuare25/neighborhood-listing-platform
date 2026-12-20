@@ -1,0 +1,54 @@
+[
+  {
+    "file": "src/lib/lab5/contracts.ts",
+    "sha256": "44cec48f125dd23352db066ab39ab0317288f9983f27bf07e205be1ede9d53dc"
+  },
+  {
+    "file": "src/lib/lab5/database.ts",
+    "sha256": "689fe0533e5c5b6eda3261d684354d2395cff469e6c8891556be4b3108629e8c"
+  },
+  {
+    "file": "src/lib/lab5/http.ts",
+    "sha256": "d36e209485ea4d8847b76b9fcec5cb3f2b8d5d65e6453cb0510e69ee878fb09d"
+  },
+  {
+    "file": "src/lib/security/rate-limit.ts",
+    "sha256": "d6ccb3abffdf7df27f1e13e447cf5b04852ed4edba54dac9f53cae6ac7a7a47c"
+  },
+  {
+    "file": "src/lib/security/cors.ts",
+    "sha256": "e0028b83d971bbff235bdf88836abbb547cb75eced1a38a49b5a8062d1aadadf"
+  },
+  {
+    "file": "src/app/api/lab5/properties/[id]/route.ts",
+    "sha256": "4fe9c1434ac366ff73181be894ad8903bb550a82e3129079ed0b1e28d7ba5716"
+  },
+  {
+    "file": "src/app/api/properties/route.ts",
+    "sha256": "ee9168d1900af218ac666949b4ea65ce58402226c8920f94f13f8ea8a6cf92eb"
+  },
+  {
+    "file": "src/components/PropertyCard.tsx",
+    "sha256": "9da67fb8660a2055cde841054b8cfce77c32a75c25ffe733e7486e1fe6df71f5"
+  },
+  {
+    "file": "src/app/layout.tsx",
+    "sha256": "55466f5a8458084a6b922dfea99fb2bd7644eb2d1f45dcabac87c84c79f64819"
+  },
+  {
+    "file": "src/app/globals.css",
+    "sha256": "769edf77bd0d101a2d26e6c5656defba8cd885ff37d92279fa293a2756fe5651"
+  },
+  {
+    "file": "src/app/lab6/page.tsx",
+    "sha256": "4490f65886fb03fcfbcb155c453d445d4613f3842c5fa848db31253bc3bff0b5"
+  },
+  {
+    "file": "next.config.ts",
+    "sha256": "40039dde127390515a438944b7e4305f729dec49d61971442bf205d9ec08f1b5"
+  },
+  {
+    "file": "scripts/lab6/start-production.mjs",
+    "sha256": "5d18dcfcc95db397c7d346c9184d700ae84ac87c6206c59c990f0e8f7d9ed041"
+  }
+]

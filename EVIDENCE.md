@@ -141,3 +141,10 @@ See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, 
 - Report: [LAB6_SPONSOR_MATCHING.md](LAB6_SPONSOR_MATCHING.md)
 - AI decisions: [docs/lab6/AI_LOG.md](docs/lab6/AI_LOG.md)
 - Evidence: [docs/evidence/lab6/](docs/evidence/lab6/)
+
+## Applied AppSec and WCAG 2.1 AA Audit
+
+- Report: [APPSEC_WCAG_AUDIT.md](APPSEC_WCAG_AUDIT.md)
+- Evidence: [docs/evidence/appsec-wcag/](docs/evidence/appsec-wcag/)
+- Reproducible checks: [scripts/audit/](scripts/audit/)
+- Remediation: explicit Lab 6 panel background fixes dark-mode contrast.

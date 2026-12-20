@@ -1,0 +1,3 @@
+PASS: all 12 icon/state/theme samples exceed 4.5:1.
+Lowest measured ratio: 17.83:1
+Saved: docs/evidence/appsec-wcag/icon-contrast.json

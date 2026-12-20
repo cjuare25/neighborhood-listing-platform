@@ -1,0 +1,5 @@
+home-light: 0 axe violations; 1 rules marked incomplete.
+home-dark: 0 axe violations; 1 rules marked incomplete.
+lab6-light: 0 axe violations; 0 rules marked incomplete.
+lab6-dark: 0 axe violations; 0 rules marked incomplete.
+Saved accessibility reports and screenshots in: docs/evidence/appsec-wcag/a11y-final

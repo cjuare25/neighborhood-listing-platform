@@ -1,0 +1,82 @@
+{
+  "tested_at_utc": "2026-12-20T06:25:52.681Z",
+  "browser_version": "158.0.8127.18",
+  "scope": "Local homepage PropertyCard controls and layout skip link",
+  "passed": true,
+  "results": [
+    {
+      "criterion": "1.1.1",
+      "name": "Property images and failed-image alternatives",
+      "passed": true,
+      "details": {
+        "alternatives": [
+          "Illustrative single-story house with an orange tile roof.",
+          "Illustrative single-story house with an orange tile roof.",
+          "Illustrative single-story house with an orange tile roof."
+        ],
+        "normal": {
+          "report": "image-alternatives-axe.json",
+          "violation_count": 0,
+          "incomplete_rule_count": 0
+        },
+        "failed": {
+          "report": "image-fallback-axe.json",
+          "violation_count": 0,
+          "incomplete_rule_count": 0
+        }
+      }
+    },
+    {
+      "criterion": "2.1.1",
+      "name": "Skip link, Tab navigation, and Space activation",
+      "passed": true,
+      "details": {
+        "tabs_after_skip_link": 7,
+        "space_toggled_and_restored": true,
+        "axe": {
+          "report": "keyboard-component-axe.json",
+          "violation_count": 0,
+          "incomplete_rule_count": 1
+        }
+      }
+    },
+    {
+      "criterion": "2.4.7",
+      "name": "Keyboard focus has a visible-style change",
+      "passed": true,
+      "details": {
+        "before": {
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "outlineStyle": "none"
+        },
+        "focused": {
+          "focusVisible": true,
+          "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, lab(44.0605 29.0279 -86.0352) 0px 0px 0px 6px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px",
+          "outlineStyle": "none",
+          "outlineWidth": "1px"
+        },
+        "axe": {
+          "report": "focus-component-axe.json",
+          "violation_count": 0,
+          "incomplete_rule_count": 1
+        },
+        "limitation": "CSS and screenshot evidence do not prove every clipping or forced-colors scenario."
+      }
+    },
+    {
+      "criterion": "4.1.2",
+      "name": "Favorite has an accessible name and pressed state",
+      "passed": true,
+      "details": {
+        "enter_toggled_and_restored": true,
+        "decorative_heart_hidden": true,
+        "axe": {
+          "report": "control-semantics-axe.json",
+          "violation_count": 0,
+          "incomplete_rule_count": 1
+        }
+      }
+    }
+  ],
+  "limitation": "No screen-reader session or complete WCAG conformance assessment was performed."
+}

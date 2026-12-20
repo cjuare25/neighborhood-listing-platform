@@ -1,0 +1,162 @@
+{
+  "tested_at_utc": "2026-12-20T06:04:59.408567+00:00",
+  "passed": true,
+  "audit": "A06:2025 Insecure Design",
+  "scope": "Fresh isolated local production-runtime process",
+  "counter": "In-memory",
+  "redis_tested": false,
+  "request_statuses": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    429,
+    429
+  ],
+  "raw_response_samples": [
+    {
+      "request_number": 1,
+      "http_status": 400,
+      "headers": {
+        "x-ratelimit-limit": "100",
+        "x-ratelimit-remaining": "99"
+      },
+      "response": {
+        "error": "Invalid sponsor context."
+      }
+    },
+    {
+      "request_number": 100,
+      "http_status": 400,
+      "headers": {
+        "x-ratelimit-limit": "100",
+        "x-ratelimit-remaining": "0"
+      },
+      "response": {
+        "error": "Invalid sponsor context."
+      }
+    },
+    {
+      "request_number": 101,
+      "http_status": 429,
+      "headers": {
+        "retry-after": "900",
+        "x-ratelimit-limit": "100",
+        "x-ratelimit-remaining": "0"
+      },
+      "response": {
+        "error": "Too many requests. Please retry later."
+      }
+    },
+    {
+      "request_number": 102,
+      "http_status": 429,
+      "headers": {
+        "retry-after": "900",
+        "x-ratelimit-limit": "100",
+        "x-ratelimit-remaining": "0"
+      },
+      "response": {
+        "error": "Too many requests. Please retry later."
+      }
+    }
+  ],
+  "temporary_server_stopped": true,
+  "database_writes_attempted": false
+}

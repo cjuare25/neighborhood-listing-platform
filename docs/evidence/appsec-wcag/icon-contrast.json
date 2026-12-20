@@ -1,0 +1,297 @@
+{
+  "tested_at_utc": "2026-12-20T06:28:28.674Z",
+  "passed": true,
+  "method": "Computed rendered CSS colors converted to sRGB and evaluated using relative luminance.",
+  "scope": "Three favorite icons, both pressed states, light and dark themes.",
+  "limitation": "Does not establish icon recognizability, forced-colors behavior, or complete WCAG conformance.",
+  "samples": [
+    {
+      "theme": "light",
+      "property_card": 1,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "light",
+      "property_card": 1,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "light",
+      "property_card": 2,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "light",
+      "property_card": 2,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "light",
+      "property_card": 3,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "light",
+      "property_card": 3,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 1,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 1,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 2,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 2,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 3,
+      "pressed": false,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    },
+    {
+      "theme": "dark",
+      "property_card": 3,
+      "pressed": true,
+      "foreground_css": "lab(7.78673 1.82345 -15.0537)",
+      "background_css": "rgb(255, 255, 255)",
+      "foreground_rgba": [
+        15,
+        23,
+        43,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "symbol_opacity": "1",
+      "button_opacity": "1",
+      "contrast_ratio": 17.8305532523795,
+      "meets_non_text_3_to_1": true,
+      "meets_text_4_5_to_1": true
+    }
+  ]
+}

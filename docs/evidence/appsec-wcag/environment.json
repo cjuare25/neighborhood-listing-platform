@@ -1,0 +1,15 @@
+{
+  "tested_at_utc": "2026-12-20T06:30:27.884563+00:00",
+  "source_base_commit": "5e7613877b61171277232e9b904b20745d8273bc",
+  "pending_source_changes": [
+    "src/app/lab6/page.tsx"
+  ],
+  "application": "http://127.0.0.1:3003",
+  "runtime": "Next.js standalone production build",
+  "configuration": "Isolated local class profile",
+  "database": "Local Supabase PostgreSQL",
+  "rate_counter": "In-memory; Redis disabled by the class launcher",
+  "health_http_status": 200,
+  "node_version": "v24.22.2",
+  "next_version": "16.4.5"
+}

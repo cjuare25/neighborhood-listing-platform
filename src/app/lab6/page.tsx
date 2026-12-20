@@ -20,7 +20,7 @@ const properties = [
 
 export default function Lab6Page() {
   return (
-    <main id="main-content" className="mx-auto max-w-5xl px-5 py-10">
+    <main id="main-content" className="mx-auto max-w-5xl bg-white px-5 py-10 text-slate-900">
       <h1 className="text-3xl font-bold text-slate-900">
         Contextual sponsor matching demonstration
       </h1>
