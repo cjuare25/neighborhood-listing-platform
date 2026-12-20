@@ -1,0 +1,40 @@
+{
+  "tested_at_utc": "2026-12-20T06:22:57.246Z",
+  "scope": "Main content on two local pages, light and dark modes",
+  "passed": true,
+  "results": [
+    {
+      "page": "/",
+      "color_scheme": "light",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 1,
+      "findings": []
+    },
+    {
+      "page": "/",
+      "color_scheme": "dark",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 1,
+      "findings": []
+    },
+    {
+      "page": "/lab6",
+      "color_scheme": "light",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 0,
+      "findings": []
+    },
+    {
+      "page": "/lab6",
+      "color_scheme": "dark",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 0,
+      "findings": []
+    }
+  ],
+  "limitation": "Automated checks do not establish complete WCAG conformance."
+}

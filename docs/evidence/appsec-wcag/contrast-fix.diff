@@ -1,0 +1,7 @@
+diff --git a/src/app/lab6/page.tsx b/src/app/lab6/page.tsx
+index f99176f..24f3554 100644
+--- a/src/app/lab6/page.tsx
++++ b/src/app/lab6/page.tsx
+@@ -23 +23 @@ export default function Lab6Page() {
+-    <main id="main-content" className="mx-auto max-w-5xl px-5 py-10">
++    <main id="main-content" className="mx-auto max-w-5xl bg-white px-5 py-10 text-slate-900">

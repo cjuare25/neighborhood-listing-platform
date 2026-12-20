@@ -1,0 +1,60 @@
+{
+  "tested_at_utc": "2026-12-20T06:12:05.197Z",
+  "scope": "Main content on two local pages, light and dark modes",
+  "passed": false,
+  "results": [
+    {
+      "page": "/",
+      "color_scheme": "light",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 1,
+      "findings": []
+    },
+    {
+      "page": "/",
+      "color_scheme": "dark",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 1,
+      "findings": []
+    },
+    {
+      "page": "/lab6",
+      "color_scheme": "light",
+      "http_status": 200,
+      "violation_count": 0,
+      "incomplete_rule_count": 0,
+      "findings": []
+    },
+    {
+      "page": "/lab6",
+      "color_scheme": "dark",
+      "http_status": 200,
+      "violation_count": 1,
+      "incomplete_rule_count": 0,
+      "findings": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "affected_nodes": 2,
+          "examples": [
+            {
+              "target": [
+                "h1"
+              ],
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 1.11 (foreground color: #0f172b, background color: #0a0a0a, font size: 22.5pt (30px), font weight: bold). Expected contrast ratio of 3:1"
+            },
+            {
+              "target": [
+                ".mt-4.text-slate-700"
+              ],
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 1.91 (foreground color: #314158, background color: #0a0a0a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitation": "Automated checks do not establish complete WCAG conformance."
+}

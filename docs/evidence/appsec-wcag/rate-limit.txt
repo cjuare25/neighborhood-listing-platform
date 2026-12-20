@@ -1,0 +1,7 @@
+{"request_number": 1, "http_status": 400, "headers": {"x-ratelimit-limit": "100", "x-ratelimit-remaining": "99"}, "response": {"error": "Invalid sponsor context."}}
+{"request_number": 100, "http_status": 400, "headers": {"x-ratelimit-limit": "100", "x-ratelimit-remaining": "0"}, "response": {"error": "Invalid sponsor context."}}
+{"request_number": 101, "http_status": 429, "headers": {"retry-after": "900", "x-ratelimit-limit": "100", "x-ratelimit-remaining": "0"}, "response": {"error": "Too many requests. Please retry later."}}
+{"request_number": 102, "http_status": 429, "headers": {"retry-after": "900", "x-ratelimit-limit": "100", "x-ratelimit-remaining": "0"}, "response": {"error": "Too many requests. Please retry later."}}
+PASS: requests 101 and 102 returned HTTP 429.
+PASS: changing untrusted X-Real-IP did not bypass the shared quota.
+Temporary server stopped; port 3003 was not restarted.

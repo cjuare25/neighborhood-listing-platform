@@ -1,0 +1,158 @@
+{
+  "testEngine": {
+    "name": "axe-core",
+    "version": "4.14.1"
+  },
+  "testRunner": {
+    "name": "axe"
+  },
+  "testEnvironment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+    "windowWidth": 1280,
+    "windowHeight": 900,
+    "orientationAngle": 0,
+    "orientationType": "landscape-primary"
+  },
+  "timestamp": "2026-12-20T06:25:46.843Z",
+  "url": "http://127.0.0.1:3003/",
+  "toolOptions": {
+    "runOnly": {
+      "type": "rule",
+      "values": [
+        "image-alt",
+        "role-img-alt"
+      ]
+    },
+    "reporter": "v1"
+  },
+  "inapplicable": [
+    {
+      "id": "role-img-alt",
+      "impact": null,
+      "tags": [
+        "cat.text-alternatives",
+        "wcag2a",
+        "wcag111",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT7.a",
+        "EN-301-549",
+        "EN-9.1.1.1",
+        "ACT",
+        "RGAAv4",
+        "RGAA-1.1.1"
+      ],
+      "description": "Ensure [role=\"img\"] and [role=\"image\"] elements have alternative text",
+      "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/role-img-alt?application=playwright",
+      "nodes": []
+    }
+  ],
+  "passes": [
+    {
+      "id": "image-alt",
+      "impact": null,
+      "tags": [
+        "cat.text-alternatives",
+        "wcag2a",
+        "wcag111",
+        "section508",
+        "section508.22.a",
+        "TTv5",
+        "TT7.a",
+        "TT7.b",
+        "EN-301-549",
+        "EN-9.1.1.1",
+        "ACT",
+        "RGAAv4",
+        "RGAA-1.1.1"
+      ],
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "help": "Images must have alternative text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "has-alt",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has an alt attribute"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "alt-space-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a valid alt attribute value"
+            }
+          ],
+          "impact": null,
+          "html": "<img alt=\"Illustrative single-...\" loading=\"lazy\" width=\"1280\" height=\"720\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full object...\" sizes=\"(min-width: 1024px) ...\" srcset=\"/_next/image?url=%2F...\" src=\"http://127.0.0.1:300...\" style=\"color: transparent;\">",
+          "target": [
+            "article[aria-labelledby=\"property-title-1\"] > .aspect-video.bg-slate-200.relative > .object-cover[height=\"720\"][loading=\"lazy\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-alt",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has an alt attribute"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "alt-space-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a valid alt attribute value"
+            }
+          ],
+          "impact": null,
+          "html": "<img alt=\"Illustrative single-...\" loading=\"lazy\" width=\"1280\" height=\"720\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full object...\" sizes=\"(min-width: 1024px) ...\" srcset=\"/_next/image?url=%2F...\" src=\"http://127.0.0.1:300...\" style=\"color: transparent;\">",
+          "target": [
+            "article[aria-labelledby=\"property-title-2\"] > .aspect-video.bg-slate-200.relative > .object-cover[height=\"720\"][loading=\"lazy\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "has-alt",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has an alt attribute"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "alt-space-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a valid alt attribute value"
+            }
+          ],
+          "impact": null,
+          "html": "<img alt=\"Illustrative single-...\" loading=\"lazy\" width=\"1280\" height=\"720\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full object...\" sizes=\"(min-width: 1024px) ...\" srcset=\"/_next/image?url=%2F...\" src=\"http://127.0.0.1:300...\" style=\"color: transparent;\">",
+          "target": [
+            "article[aria-labelledby=\"property-title-3\"] > .aspect-video.bg-slate-200.relative > .object-cover[height=\"720\"][loading=\"lazy\"]"
+          ]
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "violations": []
+}
