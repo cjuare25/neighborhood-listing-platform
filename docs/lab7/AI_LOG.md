@@ -55,3 +55,10 @@ The production build and lint passed. Performance results include the
 score decrease and measurement limitations rather than claiming a speedup.
 The first gallery implementation's render-time clock read was corrected
 after lint rejected it. Approval was not inferred from an AI response.
+
+## Docker integration correction
+
+CI exposed missing content-file COPY instructions in the Docker build.
+The development and production-builder Dockerfiles were corrected.
+A fresh production Docker build and seven isolated runtime checks passed.
+No approval, copy, image, or performance measurement was changed.

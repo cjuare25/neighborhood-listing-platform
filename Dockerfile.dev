@@ -7,6 +7,8 @@ RUN mkdir -p /app/.next && chown node:node /app /app/.next
 COPY --chown=node:node tsconfig.json next.config.ts postcss.config.mjs ./
 COPY --chown=node:node src ./src
 COPY --chown=node:node public ./public
+COPY --chown=node:node content/lab7/brief.json ./content/lab7/brief.json
+COPY --chown=node:node content/lab7/approved ./content/lab7/approved
 USER node
 EXPOSE 3000
 CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]

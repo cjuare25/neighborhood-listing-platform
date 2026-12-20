@@ -129,3 +129,18 @@ is claimed for another team member without attributable evidence.
 
 AI prompts, useful/rejected output, verification, and the implementation
 commit are recorded in `docs/lab7/AI_LOG.md`.
+
+## Docker verification
+
+The initial CI production build failed because the Docker builder did not
+copy the newly imported Lab 7 content files. Dockerfile.security and
+Dockerfile.dev now explicitly copy the brief and approved-content directory.
+
+The production image built successfully. Seven isolated container checks
+passed: health, approved copy, demonstration page, both image hashes,
+framework image optimization, and exclusion of raw AI/private files.
+The temporary container was stopped afterward; no database credentials
+or volumes were supplied.
+
+Evidence: docker-build.txt, docker-runtime.json, and docker-runtime.txt
+under docs/evidence/lab7/.

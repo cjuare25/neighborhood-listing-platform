@@ -6,6 +6,8 @@ RUN npm ci
 COPY tsconfig.json next.config.ts postcss.config.mjs ./
 COPY src ./src
 COPY public ./public
+COPY content/lab7/brief.json ./content/lab7/brief.json
+COPY content/lab7/approved ./content/lab7/approved
 RUN npm run build
 
 FROM node:24-bookworm-slim AS production
