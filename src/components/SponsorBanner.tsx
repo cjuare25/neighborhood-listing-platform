@@ -29,15 +29,15 @@ export default function SponsorBanner({ sponsor }: SponsorBannerProps) {
       aria-labelledby={titleId}
       className="overflow-hidden rounded-2xl border border-amber-300 bg-amber-50 shadow-md md:grid md:grid-cols-[2fr_3fr]"
     >
-      <div className="relative">
+      <div className="relative aspect-video w-full overflow-hidden">
         <Image
           src={sponsor.bannerUrl}
           alt={sponsor.bannerAlt}
           width={1280}
-          height={960}
+          height={720}
           sizes="(min-width: 1024px) 410px, (min-width: 768px) 40vw, calc(100vw - 3rem)"
            loading="eager"
-          className="h-52 w-full object-cover md:h-full"
+          className="h-full w-full object-cover"
         />
       </div>
 

@@ -1,3 +1,4 @@
+import Lab7AssetCredits from "@/components/Lab7AssetCredits";
 import Image from "next/image";
 
 import ListingsLoader from "@/components/ListingsLoader";
@@ -106,6 +107,8 @@ export default function Home() {
 
           <SponsorLoader />
         </section>
+
+        <Lab7AssetCredits />
       </div>
     </main>
   );

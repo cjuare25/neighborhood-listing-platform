@@ -1,0 +1,139 @@
+Using only the fictional source facts below, create three sponsor
+blurbs under 120 characters each. These facts await human approval.
+Do not add superlatives, guarantees, urgency, demographic targeting,
+or facts not supplied. State that the offer is fictional.
+
+Return each variant, its character count, and a fact-to-phrase trace.
+
+Then check the three ChatGPT drafts below against the same facts.
+Flag unsupported claims, discriminatory wording, urgency, guarantees,
+date ambiguity, or misleading association with a photographed business.
+Do not approve or publish content on behalf of the student.
+
+SOURCE BRIEF:
+{
+  "id": "echo-demo-coffee-v1",
+  "version": 1,
+  "status": "draft",
+  "demonstration": true,
+  "source": "Fictional classroom fixture prepared with ChatGPT assistance.",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "maxCharacters": 119,
+  "facts": {
+    "F0": "This is a fictional classroom demonstration, not a redeemable offer.",
+    "F1": "Business name: Echo Demo Coffee.",
+    "F2": "Demonstration offer: 10% off drip coffee.",
+    "F3": "Fictional address: 100 Example Way, Example City.",
+    "F4": "Start: 2026-12-01T00:00:00.000Z.",
+    "F5": "Exclusive end: 2028-01-01T00:00:00.000Z.",
+    "F6": "Placeholder URL: https://example.com/lab7-coffee."
+  },
+  "businessName": "Echo Demo Coffee",
+  "offer": "10% off drip coffee",
+  "address": "100 Example Way, Example City (fictional)",
+  "startsAt": "2026-12-01T00:00:00.000Z",
+  "endsAt": "2028-01-01T00:00:00.000Z",
+  "destinationUrl": "https://example.com/lab7-coffee",
+  "prohibitedWording": [
+    "Superlatives or claims of superiority",
+    "Guarantees or promised outcomes",
+    "Urgency, scarcity, or invented deadlines",
+    "Demographic or sensitive-trait targeting",
+    "Housing eligibility or neighborhood suitability claims",
+    "Unprovided products, prices, hours, or conditions",
+    "Any claim that the real photographed business endorses this offer"
+  ],
+  "imagePolicy": "Do not identify the Brighton storefront as Echo Demo Coffee. Any accompanying photograph must be labeled as an unrelated illustration."
+}
+
+CHATGPT DRAFTS:
+[
+  {
+    "id": "chatgpt-1",
+    "briefId": "echo-demo-coffee-v1",
+    "status": "draft",
+    "text": "Echo Demo Coffee: 10% off drip coffee. Fictional classroom offer.",
+    "characterCount": 65,
+    "trace": [
+      {
+        "phrase": "Echo Demo Coffee",
+        "factIds": [
+          "F1"
+        ]
+      },
+      {
+        "phrase": "10% off drip coffee",
+        "factIds": [
+          "F2"
+        ]
+      },
+      {
+        "phrase": "Fictional classroom offer",
+        "factIds": [
+          "F0"
+        ]
+      }
+    ],
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  {
+    "id": "chatgpt-2",
+    "briefId": "echo-demo-coffee-v1",
+    "status": "draft",
+    "text": "Fictional classroom offer: 10% off drip coffee at Echo Demo Coffee.",
+    "characterCount": 67,
+    "trace": [
+      {
+        "phrase": "Fictional classroom offer",
+        "factIds": [
+          "F0"
+        ]
+      },
+      {
+        "phrase": "10% off drip coffee",
+        "factIds": [
+          "F2"
+        ]
+      },
+      {
+        "phrase": "Echo Demo Coffee",
+        "factIds": [
+          "F1"
+        ]
+      }
+    ],
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  {
+    "id": "chatgpt-3",
+    "briefId": "echo-demo-coffee-v1",
+    "status": "draft",
+    "text": "Echo Demo Coffee offers 10% off drip coffee in this fictional classroom demonstration.",
+    "characterCount": 86,
+    "trace": [
+      {
+        "phrase": "Echo Demo Coffee",
+        "factIds": [
+          "F1"
+        ]
+      },
+      {
+        "phrase": "10% off drip coffee",
+        "factIds": [
+          "F2"
+        ]
+      },
+      {
+        "phrase": "fictional classroom demonstration",
+        "factIds": [
+          "F0"
+        ]
+      }
+    ],
+    "approvedBy": null,
+    "approvedAt": null
+  }
+]

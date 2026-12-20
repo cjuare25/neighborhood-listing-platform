@@ -1,0 +1,13 @@
+
+Running 9 tests using 1 worker
+
+[1/9] [chromium] › tests/lab7/media-copy.spec.ts:12:1 › actual API serves only the reviewed publication and source facts
+[2/9] [chromium] › tests/lab7/media-copy.spec.ts:34:1 › API rejects content overrides and unapproved browser origins
+[3/9] [chromium] › tests/lab7/media-copy.spec.ts:44:1 › reviewed images retain 16:9 dimensions and visible attribution
+[4/9] [chromium] › tests/lab7/media-copy.spec.ts:70:1 › delayed images keep their reserved layout space
+[5/9] [chromium] › tests/lab7/media-copy.spec.ts:104:1 › missing images provide meaningful alternatives without collapsing
+[6/9] [chromium] › tests/lab7/media-copy.spec.ts:124:1 › delayed copy requests announce loading before displaying approved copy
+[7/9] [chromium] › tests/lab7/media-copy.spec.ts:143:1 › the browser removes an offer at its exclusive end time
+[8/9] [chromium] › tests/lab7/media-copy.spec.ts:172:1 › selected automated accessibility checks pass
+[9/9] [chromium] › tests/lab7/media-copy.spec.ts:191:1 › the page reflows at 375 pixels without horizontal overflow
+  9 passed (22.2s)

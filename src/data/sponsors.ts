@@ -6,7 +6,7 @@ export const sampleSponsors = sponsorsResponseSchema.parse({
     name: "Down to Earth Coffee",
     tier: "GOLD",
     destinationUrl: "https://example.com/down-to-earth-coffee",
-    bannerUrl: "/assets/business-partner.jpg",
+    bannerUrl: "/assets/lab7/coffee-storefront-1280.webp",
     bannerAlt: "Down to Earth Coffee storefront with large windows and outdoor seating.",
     status: "APPROVED",
   }],

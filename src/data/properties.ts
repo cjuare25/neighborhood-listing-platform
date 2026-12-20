@@ -8,7 +8,7 @@ export const sampleProperties: Property[] = [
     price: "$725,000",
     bedrooms: 3,
     bathrooms: 2,
-    imageUrl: "/assets/property-listing.jpg",
+    imageUrl: "/assets/lab7/property-illustration-1280.webp",
     imageAlt: "Illustrative single-story house with an orange tile roof.",
   },
   {
@@ -18,7 +18,7 @@ export const sampleProperties: Property[] = [
     price: "$650,000",
     bedrooms: 2,
     bathrooms: 1,
-    imageUrl: "/assets/property-listing.jpg",
+    imageUrl: "/assets/lab7/property-illustration-1280.webp",
     imageAlt: "Illustrative single-story house with an orange tile roof.",
   },
   {
@@ -28,7 +28,7 @@ export const sampleProperties: Property[] = [
     price: "$890,000",
     bedrooms: 4,
     bathrooms: 3,
-    imageUrl: "/assets/property-listing.jpg",
+    imageUrl: "/assets/lab7/property-illustration-1280.webp",
     imageAlt: "Illustrative single-story house with an orange tile roof.",
   },
 ];

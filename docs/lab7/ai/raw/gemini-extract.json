@@ -1,0 +1,36 @@
+{
+  "tool": "Gemini",
+  "modelVersion": "Not recorded",
+  "source": "Response pasted by the student into the ChatGPT conversation.",
+  "recordType": "Structured extract; not the complete verbatim transcript.",
+  "variants": [
+    {
+      "id": "gemini-1",
+      "text": "Echo Demo Coffee: 10% off drip coffee at 100 Example Way, Example City. Fictional demo offer through Jan 1, 2028.",
+      "reportedCharacterCount": 110,
+      "verifiedCharacterCount": 113
+    },
+    {
+      "id": "gemini-2",
+      "text": "Fictional classroom offer: 10% off drip coffee at Echo Demo Coffee, 100 Example Way. Not redeemable. Ends Jan 1, 2028.",
+      "reportedCharacterCount": 111,
+      "verifiedCharacterCount": 118
+    },
+    {
+      "id": "gemini-3",
+      "text": "Fictional demonstration: 10% off drip coffee at Echo Demo Coffee, 100 Example Way, Example City. Ends 01/01/2028.",
+      "reportedCharacterCount": 110,
+      "verifiedCharacterCount": 113
+    }
+  ],
+  "reviewOfChatGPTDrafts": {
+    "draftIds": [
+      "chatgpt-1",
+      "chatgpt-2",
+      "chatgpt-3"
+    ],
+    "finding": "Gemini reported no unsupported claims, discriminatory wording, urgency, guarantees, or misleading business association.",
+    "omissionsIdentified": "Addresses and offer dates are omitted from the short blurbs.",
+    "humanApprovalGranted": false
+  }
+}

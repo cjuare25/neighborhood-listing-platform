@@ -148,3 +148,10 @@ See [the security audit](SECURITY_AUDIT.md) for changes, verification evidence, 
 - Evidence: [docs/evidence/appsec-wcag/](docs/evidence/appsec-wcag/)
 - Reproducible checks: [scripts/audit/](scripts/audit/)
 - Remediation: explicit Lab 6 panel background fixes dark-mode contrast.
+
+## Lab 7 — Media pipeline and reviewed copy
+
+- Report: [LAB7_MEDIA_COPY.md](LAB7_MEDIA_COPY.md)
+- Evidence: [docs/evidence/lab7](docs/evidence/lab7/)
+- AI collaboration: [docs/lab7/AI_LOG.md](docs/lab7/AI_LOG.md)
+- Correction procedure: [docs/lab7/CONTENT_CORRECTIONS.md](docs/lab7/CONTENT_CORRECTIONS.md)
